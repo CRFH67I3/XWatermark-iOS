@@ -1,0 +1,65 @@
+name: Build iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-ipa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build unsigned IPA
+    runs-on: macos-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Build device app
+        run: |
+          set -euo pipefail
+          DERIVED_DATA="$RUNNER_TEMP/XiaoWaiStudioDerivedData"
+          xcodebuild \
+            -project XiaoWaiStudio.xcodeproj \
+            -scheme XiaoWaiStudio \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$DERIVED_DATA" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            DEVELOPMENT_TEAM='' \
+            clean build
+
+          APP_PATH="$DERIVED_DATA/Build/Products/Release-iphoneos/XiaoWaiStudio.app"
+          test -d "$APP_PATH"
+
+          mkdir -p build/ipa/Payload
+          cp -R "$APP_PATH" build/ipa/Payload/
+          (
+            cd build/ipa
+            ditto -c -k --sequesterRsrc --keepParent Payload XiaoWaiStudio-unsigned.ipa
+            shasum -a 256 XiaoWaiStudio-unsigned.ipa > XiaoWaiStudio-unsigned.ipa.sha256
+          )
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: XiaoWaiStudio-unsigned-ipa
+          path: |
+            build/ipa/XiaoWaiStudio-unsigned.ipa
+            build/ipa/XiaoWaiStudio-unsigned.ipa.sha256
+          if-no-files-found: error
+          retention-days: 30

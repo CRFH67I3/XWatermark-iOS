@@ -1,0 +1,446 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A00100000000000000000001 /* XiaoWaiStudioApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000001 /* XiaoWaiStudioApp.swift */; };
+		A00100000000000000000002 /* AppRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000002 /* AppRootView.swift */; };
+		A00100000000000000000003 /* ExportActionBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000003 /* ExportActionBar.swift */; };
+		A00100000000000000000004 /* EditorComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000004 /* EditorComponents.swift */; };
+		A00100000000000000000005 /* MaterialItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000005 /* MaterialItem.swift */; };
+		A00100000000000000000006 /* BusinessCardDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000006 /* BusinessCardDraft.swift */; };
+		A00100000000000000000007 /* ImageComposer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000007 /* ImageComposer.swift */; };
+		A00100000000000000000008 /* QRCodeGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000008 /* QRCodeGenerator.swift */; };
+		A00100000000000000000009 /* BusinessCardRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000009 /* BusinessCardRenderer.swift */; };
+		A0010000000000000000000A /* MaterialStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010000000000000000000A /* MaterialStore.swift */; };
+		A0010000000000000000000B /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010000000000000000000B /* DashboardView.swift */; };
+		A0010000000000000000000C /* WatermarkEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010000000000000000000C /* WatermarkEditorView.swift */; };
+		A0010000000000000000000D /* QRCodeEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010000000000000000000D /* QRCodeEditorView.swift */; };
+		A0010000000000000000000E /* BusinessCardEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010000000000000000000E /* BusinessCardEditorView.swift */; };
+		A0010000000000000000000F /* MaterialLibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010000000000000000000F /* MaterialLibraryView.swift */; };
+		A00100000000000000000010 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000010 /* SettingsView.swift */; };
+		A00100000000000000000011 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000011 /* Assets.xcassets */; };
+		A00100000000000000000012 /* XiaoWaiStudioTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000013 /* XiaoWaiStudioTests.swift */; };
+		A00100000000000000000013 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000016 /* PrivacyInfo.xcprivacy */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		I00100000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F00100000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E00100000000000000000001;
+			remoteInfo = XiaoWaiStudio;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		B00100000000000000000001 /* XiaoWaiStudioApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/XiaoWaiStudioApp.swift; sourceTree = "<group>"; };
+		B00100000000000000000002 /* AppRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/AppRootView.swift; sourceTree = "<group>"; };
+		B00100000000000000000003 /* ExportActionBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components/ExportActionBar.swift; sourceTree = "<group>"; };
+		B00100000000000000000004 /* EditorComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components/EditorComponents.swift; sourceTree = "<group>"; };
+		B00100000000000000000005 /* MaterialItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/MaterialItem.swift; sourceTree = "<group>"; };
+		B00100000000000000000006 /* BusinessCardDraft.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/BusinessCardDraft.swift; sourceTree = "<group>"; };
+		B00100000000000000000007 /* ImageComposer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/ImageComposer.swift; sourceTree = "<group>"; };
+		B00100000000000000000008 /* QRCodeGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/QRCodeGenerator.swift; sourceTree = "<group>"; };
+		B00100000000000000000009 /* BusinessCardRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/BusinessCardRenderer.swift; sourceTree = "<group>"; };
+		B0010000000000000000000A /* MaterialStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stores/MaterialStore.swift; sourceTree = "<group>"; };
+		B0010000000000000000000B /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/DashboardView.swift; sourceTree = "<group>"; };
+		B0010000000000000000000C /* WatermarkEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/WatermarkEditorView.swift; sourceTree = "<group>"; };
+		B0010000000000000000000D /* QRCodeEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/QRCodeEditorView.swift; sourceTree = "<group>"; };
+		B0010000000000000000000E /* BusinessCardEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/BusinessCardEditorView.swift; sourceTree = "<group>"; };
+		B0010000000000000000000F /* MaterialLibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/MaterialLibraryView.swift; sourceTree = "<group>"; };
+		B00100000000000000000010 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/SettingsView.swift; sourceTree = "<group>"; };
+		B00100000000000000000011 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Resources/Assets.xcassets; sourceTree = "<group>"; };
+		B00100000000000000000012 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Supporting/Info.plist; sourceTree = "<group>"; };
+		B00100000000000000000013 /* XiaoWaiStudioTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XiaoWaiStudioTests.swift; sourceTree = "<group>"; };
+		B00100000000000000000014 /* XiaoWaiStudio.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = XiaoWaiStudio.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B00100000000000000000015 /* XiaoWaiStudioTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = XiaoWaiStudioTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B00100000000000000000016 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = Resources/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D00100000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D00100000000000000000005 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		C00100000000000000000001 /* XiaoWaiStudio */ = {
+			isa = PBXGroup;
+			children = (
+				B00100000000000000000001 /* XiaoWaiStudioApp.swift */,
+				B00100000000000000000002 /* AppRootView.swift */,
+				B00100000000000000000003 /* ExportActionBar.swift */,
+				B00100000000000000000004 /* EditorComponents.swift */,
+				B00100000000000000000005 /* MaterialItem.swift */,
+				B00100000000000000000006 /* BusinessCardDraft.swift */,
+				B00100000000000000000007 /* ImageComposer.swift */,
+				B00100000000000000000008 /* QRCodeGenerator.swift */,
+				B00100000000000000000009 /* BusinessCardRenderer.swift */,
+				B0010000000000000000000A /* MaterialStore.swift */,
+				B0010000000000000000000B /* DashboardView.swift */,
+				B0010000000000000000000C /* WatermarkEditorView.swift */,
+				B0010000000000000000000D /* QRCodeEditorView.swift */,
+				B0010000000000000000000E /* BusinessCardEditorView.swift */,
+				B0010000000000000000000F /* MaterialLibraryView.swift */,
+				B00100000000000000000010 /* SettingsView.swift */,
+				B00100000000000000000011 /* Assets.xcassets */,
+				B00100000000000000000012 /* Info.plist */,
+				B00100000000000000000016 /* PrivacyInfo.xcprivacy */,
+			);
+			path = XiaoWaiStudio;
+			sourceTree = "<group>";
+		};
+		C00100000000000000000002 /* XiaoWaiStudioTests */ = {
+			isa = PBXGroup;
+			children = (
+				B00100000000000000000013 /* XiaoWaiStudioTests.swift */,
+			);
+			path = XiaoWaiStudioTests;
+			sourceTree = "<group>";
+		};
+		C00100000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B00100000000000000000014 /* XiaoWaiStudio.app */,
+				B00100000000000000000015 /* XiaoWaiStudioTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C00100000000000000000004 = {
+			isa = PBXGroup;
+			children = (
+				C00100000000000000000001 /* XiaoWaiStudio */,
+				C00100000000000000000002 /* XiaoWaiStudioTests */,
+				C00100000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E00100000000000000000001 /* XiaoWaiStudio */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = H00100000000000000000002 /* Build configuration list for PBXNativeTarget "XiaoWaiStudio" */;
+			buildPhases = (
+				D00100000000000000000001 /* Sources */,
+				D00100000000000000000002 /* Frameworks */,
+				D00100000000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = XiaoWaiStudio;
+			productName = XiaoWaiStudio;
+			productReference = B00100000000000000000014 /* XiaoWaiStudio.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E00100000000000000000002 /* XiaoWaiStudioTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = H00100000000000000000003 /* Build configuration list for PBXNativeTarget "XiaoWaiStudioTests" */;
+			buildPhases = (
+				D00100000000000000000004 /* Sources */,
+				D00100000000000000000005 /* Frameworks */,
+				D00100000000000000000006 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				J00100000000000000000001 /* PBXTargetDependency */,
+			);
+			name = XiaoWaiStudioTests;
+			productName = XiaoWaiStudioTests;
+			productReference = B00100000000000000000015 /* XiaoWaiStudioTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F00100000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					E00100000000000000000001 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					E00100000000000000000002 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = E00100000000000000000001;
+					};
+				};
+			};
+			buildConfigurationList = H00100000000000000000001 /* Build configuration list for PBXProject "XiaoWaiStudio" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				"zh-Hans",
+			);
+			mainGroup = C00100000000000000000004;
+			productRefGroup = C00100000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E00100000000000000000001 /* XiaoWaiStudio */,
+				E00100000000000000000002 /* XiaoWaiStudioTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D00100000000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A00100000000000000000011 /* Assets.xcassets in Resources */,
+				A00100000000000000000013 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D00100000000000000000006 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D00100000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A00100000000000000000001 /* XiaoWaiStudioApp.swift in Sources */,
+				A00100000000000000000002 /* AppRootView.swift in Sources */,
+				A00100000000000000000003 /* ExportActionBar.swift in Sources */,
+				A00100000000000000000004 /* EditorComponents.swift in Sources */,
+				A00100000000000000000005 /* MaterialItem.swift in Sources */,
+				A00100000000000000000006 /* BusinessCardDraft.swift in Sources */,
+				A00100000000000000000007 /* ImageComposer.swift in Sources */,
+				A00100000000000000000008 /* QRCodeGenerator.swift in Sources */,
+				A00100000000000000000009 /* BusinessCardRenderer.swift in Sources */,
+				A0010000000000000000000A /* MaterialStore.swift in Sources */,
+				A0010000000000000000000B /* DashboardView.swift in Sources */,
+				A0010000000000000000000C /* WatermarkEditorView.swift in Sources */,
+				A0010000000000000000000D /* QRCodeEditorView.swift in Sources */,
+				A0010000000000000000000E /* BusinessCardEditorView.swift in Sources */,
+				A0010000000000000000000F /* MaterialLibraryView.swift in Sources */,
+				A00100000000000000000010 /* SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D00100000000000000000004 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A00100000000000000000012 /* XiaoWaiStudioTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		J00100000000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E00100000000000000000001 /* XiaoWaiStudio */;
+			targetProxy = I00100000000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		G00100000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		G00100000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		G00100000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = XiaoWaiStudio/Supporting/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.local.XiaoWaiStudio;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		G00100000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = XiaoWaiStudio/Supporting/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.local.XiaoWaiStudio;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		G00100000000000000000005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.local.XiaoWaiStudioTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/XiaoWaiStudio.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/XiaoWaiStudio";
+			};
+			name = Debug;
+		};
+		G00100000000000000000006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.local.XiaoWaiStudioTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/XiaoWaiStudio.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/XiaoWaiStudio";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		H00100000000000000000001 /* Build configuration list for PBXProject "XiaoWaiStudio" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				G00100000000000000000001 /* Debug */,
+				G00100000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		H00100000000000000000002 /* Build configuration list for PBXNativeTarget "XiaoWaiStudio" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				G00100000000000000000003 /* Debug */,
+				G00100000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		H00100000000000000000003 /* Build configuration list for PBXNativeTarget "XiaoWaiStudioTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				G00100000000000000000005 /* Debug */,
+				G00100000000000000000006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F00100000000000000000001 /* Project object */;
+}

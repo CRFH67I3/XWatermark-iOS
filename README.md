@@ -2,9 +2,9 @@
 
 [English](#english) | [中文](#中文)
 
-XiaoWaiStudio is a native SwiftUI toolkit for composing images, watermarks, QR codes, and business cards on iPhone and iPad. It supports iOS 16 and later and has no third-party runtime dependencies.
+XiaoWaiStudio is a native SwiftUI toolkit for composing images, watermarks, QR codes, and business cards on iPhone and iPad. It supports iOS 16 and later. Its only third-party dependency is the MIT-licensed AudioKit Controls package, used for the rotation knob.
 
-小歪工作台是一个原生 SwiftUI 图片设计工具，可在 iPhone 和 iPad 上制作水印、二维码和电子名片，支持 iOS 16 及以上系统，且不依赖第三方运行时库。
+小歪工作台是一个原生 SwiftUI 图片设计工具，可在 iPhone 和 iPad 上制作水印、二维码和电子名片，支持 iOS 16 及以上系统。唯一的第三方依赖是 MIT 许可的 AudioKit Controls，用于方向转盘。
 
 ## English
 
@@ -16,6 +16,7 @@ XiaoWaiStudio is a native SwiftUI toolkit for composing images, watermarks, QR c
 - Manage a local material library with preview, sharing, photo-library save, and deletion actions.
 - Use a responsive interface designed for both iPhone and iPad.
 - Build and test with the included Swift unit tests.
+- The watermark direction dial uses [AudioKit Controls](https://github.com/AudioKit/Controls) (MIT); see `THIRD_PARTY_NOTICES.md`.
 
 ### Requirements
 
@@ -81,6 +82,7 @@ Distributed under the [MIT License](LICENSE).
 - 管理本地素材库，支持预览、分享、保存到照片和删除。
 - 提供适配 iPhone 与 iPad 的响应式界面。
 - 包含 Swift 单元测试，可直接构建和验证。
+- 水印方向转盘使用 [AudioKit Controls](https://github.com/AudioKit/Controls)（MIT）；见 `THIRD_PARTY_NOTICES.md`。
 
 ### 环境要求
 

@@ -10,7 +10,7 @@ XiaoWaiStudio is a native SwiftUI toolkit for composing images, watermarks, QR c
 
 ### Features
 
-- Import images and add text watermarks with configurable position, size, and opacity.
+- Import images and add text watermarks with configurable position (including full-screen tiling), font color, size, opacity, and rotation.
 - Generate QR codes and choose their colors.
 - Design business cards and export high-resolution images.
 - Manage a local material library with preview, sharing, photo-library save, and deletion actions.
@@ -75,7 +75,7 @@ Distributed under the [MIT License](LICENSE).
 
 ### 功能
 
-- 导入图片，并调整文字水印的位置、字号和透明度。
+- 导入图片，并调整文字水印的位置（含全屏平铺）、字体颜色、字号、透明度和方向。
 - 生成二维码并自定义颜色。
 - 编辑电子名片并导出高清图片。
 - 管理本地素材库，支持预览、分享、保存到照片和删除。

@@ -10,6 +10,8 @@ struct WatermarkEditorView: View {
     @State private var position: WatermarkPosition = .bottomRight
     @State private var opacity = 0.86
     @State private var fontSize = 28.0
+    @State private var textColor = Color.white
+    @State private var rotation = 0.0
     @State private var errorMessage: String?
 
     var body: some View {
@@ -29,6 +31,8 @@ struct WatermarkEditorView: View {
                         .textFieldStyle(.roundedBorder)
                         .lineLimit(1...3)
 
+                    ColorPicker("字体颜色", selection: $textColor, supportsOpacity: false)
+
                     HStack {
                         Text("位置")
                         Spacer()
@@ -38,6 +42,11 @@ struct WatermarkEditorView: View {
                             }
                         }
                         .pickerStyle(.menu)
+                    }
+
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("方向")
+                        RotationDial(angle: $rotation)
                     }
 
                     VStack(alignment: .leading, spacing: 6) {
@@ -79,6 +88,8 @@ struct WatermarkEditorView: View {
         .onChange(of: position) { _ in renderWatermark() }
         .onChange(of: opacity) { _ in renderWatermark() }
         .onChange(of: fontSize) { _ in renderWatermark() }
+        .onChange(of: textColor) { _ in renderWatermark() }
+        .onChange(of: rotation) { _ in renderWatermark() }
         .alert("无法载入图片", isPresented: errorBinding) {
             Button("好", role: .cancel) {}
         } message: {
@@ -108,7 +119,9 @@ struct WatermarkEditorView: View {
                         text: watermarkText,
                         position: position,
                         opacity: CGFloat(opacity),
-                        displayFontSize: CGFloat(fontSize)
+                        displayFontSize: CGFloat(fontSize),
+                        textColor: UIColor(textColor),
+                        rotationDegrees: rotation
                     )
                 }
             } catch {
@@ -126,7 +139,9 @@ struct WatermarkEditorView: View {
             text: watermarkText,
             position: position,
             opacity: CGFloat(opacity),
-            displayFontSize: CGFloat(fontSize)
+            displayFontSize: CGFloat(fontSize),
+            textColor: UIColor(textColor),
+            rotationDegrees: rotation
         )
     }
 }

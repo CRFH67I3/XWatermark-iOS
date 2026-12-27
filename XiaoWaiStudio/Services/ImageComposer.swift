@@ -6,6 +6,7 @@ enum WatermarkPosition: String, CaseIterable, Identifiable {
     case center
     case bottomLeft
     case bottomRight
+    case fullScreen
 
     var id: String { rawValue }
 
@@ -16,8 +17,11 @@ enum WatermarkPosition: String, CaseIterable, Identifiable {
         case .center: return "居中"
         case .bottomLeft: return "左下"
         case .bottomRight: return "右下"
+        case .fullScreen: return "全屏"
         }
     }
+
+    fileprivate var isFullScreen: Bool { self == .fullScreen }
 
     fileprivate func origin(canvas: CGSize, box: CGSize, margin: CGFloat) -> CGPoint {
         switch self {
@@ -31,6 +35,8 @@ enum WatermarkPosition: String, CaseIterable, Identifiable {
             return CGPoint(x: margin, y: canvas.height - box.height - margin)
         case .bottomRight:
             return CGPoint(x: canvas.width - box.width - margin, y: canvas.height - box.height - margin)
+        case .fullScreen:
+            return .zero
         }
     }
 }
@@ -41,7 +47,9 @@ enum ImageComposer {
         text: String,
         position: WatermarkPosition,
         opacity: CGFloat,
-        displayFontSize: CGFloat
+        displayFontSize: CGFloat,
+        textColor: UIColor = .white,
+        rotationDegrees: Double = 0
     ) -> UIImage {
         let format = UIGraphicsImageRendererFormat.default()
         format.scale = image.scale
@@ -49,7 +57,7 @@ enum ImageComposer {
 
         let canvas = image.size
         let renderer = UIGraphicsImageRenderer(size: canvas, format: format)
-        return renderer.image { _ in
+        return renderer.image { rendererContext in
             image.draw(in: CGRect(origin: .zero, size: canvas))
 
             let cleanedText = text.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -66,7 +74,7 @@ enum ImageComposer {
 
             let attributes: [NSAttributedString.Key: Any] = [
                 .font: UIFont.systemFont(ofSize: fontSize, weight: .semibold),
-                .foregroundColor: UIColor.white.withAlphaComponent(opacity),
+                .foregroundColor: textColor.withAlphaComponent(opacity),
                 .paragraphStyle: paragraph
             ]
 
@@ -77,26 +85,158 @@ enum ImageComposer {
                 attributes: attributes,
                 context: nil
             ).integral
+
+            let angle = CGFloat(rotationDegrees) * .pi / 180
+
+            if position.isFullScreen {
+                drawFullScreenWatermark(
+                    text: cleanedText,
+                    attributes: attributes,
+                    canvas: canvas,
+                    textBounds: textBounds,
+                    referenceScale: referenceScale,
+                    angle: angle,
+                    context: rendererContext.cgContext
+                )
+                return
+            }
+
             let boxSize = CGSize(
                 width: textBounds.width + horizontalPadding * 2,
                 height: textBounds.height + verticalPadding * 2
             )
             let boxOrigin = position.origin(canvas: canvas, box: boxSize, margin: margin)
             let boxRect = CGRect(origin: boxOrigin, size: boxSize)
+            let center = clampedCenter(
+                CGPoint(x: boxRect.midX, y: boxRect.midY),
+                rotatedSize: rotatedBoundingSize(of: boxSize, angle: angle),
+                canvas: canvas,
+                margin: margin
+            )
 
-            UIColor.black.withAlphaComponent(0.48 * opacity).setFill()
-            UIBezierPath(
-                roundedRect: boxRect,
-                cornerRadius: 8 * referenceScale
-            ).fill()
-
-            let textRect = boxRect.insetBy(dx: horizontalPadding, dy: verticalPadding)
-            (cleanedText as NSString).draw(
-                with: textRect,
-                options: [.usesLineFragmentOrigin, .usesFontLeading],
+            drawSingleWatermark(
+                text: cleanedText,
                 attributes: attributes,
-                context: nil
+                boxSize: boxSize,
+                center: center,
+                angle: angle,
+                cornerRadius: 8 * referenceScale,
+                horizontalPadding: horizontalPadding,
+                verticalPadding: verticalPadding,
+                opacity: opacity,
+                context: rendererContext.cgContext
             )
         }
+    }
+
+    private static func drawSingleWatermark(
+        text: String,
+        attributes: [NSAttributedString.Key: Any],
+        boxSize: CGSize,
+        center: CGPoint,
+        angle: CGFloat,
+        cornerRadius: CGFloat,
+        horizontalPadding: CGFloat,
+        verticalPadding: CGFloat,
+        opacity: CGFloat,
+        context: CGContext
+    ) {
+        context.saveGState()
+        context.translateBy(x: center.x, y: center.y)
+        context.rotate(by: angle)
+
+        let localRect = CGRect(
+            x: -boxSize.width / 2,
+            y: -boxSize.height / 2,
+            width: boxSize.width,
+            height: boxSize.height
+        )
+        UIColor.black.withAlphaComponent(0.48 * opacity).setFill()
+        UIBezierPath(roundedRect: localRect, cornerRadius: cornerRadius).fill()
+
+        let textRect = localRect.insetBy(dx: horizontalPadding, dy: verticalPadding)
+        (text as NSString).draw(
+            with: textRect,
+            options: [.usesLineFragmentOrigin, .usesFontLeading],
+            attributes: attributes,
+            context: nil
+        )
+        context.restoreGState()
+    }
+
+    private static func drawFullScreenWatermark(
+        text: String,
+        attributes: [NSAttributedString.Key: Any],
+        canvas: CGSize,
+        textBounds: CGRect,
+        referenceScale: CGFloat,
+        angle: CGFloat,
+        context: CGContext
+    ) {
+        let textSize = CGSize(
+            width: max(1, textBounds.width),
+            height: max(1, textBounds.height)
+        )
+        let horizontalGap = max(30 * referenceScale, textSize.width * 0.35)
+        let verticalGap = max(24 * referenceScale, textSize.height * 0.65)
+        let tileWidth = textSize.width + horizontalGap
+        let tileHeight = textSize.height + verticalGap
+        let diagonal = sqrt(canvas.width * canvas.width + canvas.height * canvas.height)
+        let columns = Int((diagonal / tileWidth).rounded(.up)) + 2
+        let rows = Int((diagonal / tileHeight).rounded(.up)) + 2
+
+        context.saveGState()
+        context.clip(to: CGRect(origin: .zero, size: canvas))
+        context.translateBy(x: canvas.width / 2, y: canvas.height / 2)
+        context.rotate(by: angle)
+
+        for row in -rows...rows {
+            let y = CGFloat(row) * tileHeight
+            let rowOffset = row.isMultiple(of: 2) ? 0 : tileWidth / 2
+            for column in -columns...columns {
+                let x = CGFloat(column) * tileWidth + rowOffset
+                let rect = CGRect(
+                    x: x - textSize.width / 2,
+                    y: y - textSize.height / 2,
+                    width: textSize.width,
+                    height: textSize.height
+                )
+                (text as NSString).draw(
+                    with: rect,
+                    options: [.usesLineFragmentOrigin, .usesFontLeading],
+                    attributes: attributes,
+                    context: nil
+                )
+            }
+        }
+
+        context.restoreGState()
+    }
+
+    private static func rotatedBoundingSize(of size: CGSize, angle: CGFloat) -> CGSize {
+        let cosine = abs(cos(angle))
+        let sine = abs(sin(angle))
+        return CGSize(
+            width: size.width * cosine + size.height * sine,
+            height: size.width * sine + size.height * cosine
+        )
+    }
+
+    private static func clampedCenter(
+        _ center: CGPoint,
+        rotatedSize: CGSize,
+        canvas: CGSize,
+        margin: CGFloat
+    ) -> CGPoint {
+        let halfWidth = rotatedSize.width / 2
+        let halfHeight = rotatedSize.height / 2
+        let minimumX = margin + halfWidth
+        let maximumX = canvas.width - margin - halfWidth
+        let minimumY = margin + halfHeight
+        let maximumY = canvas.height - margin - halfHeight
+
+        let x = minimumX <= maximumX ? min(max(center.x, minimumX), maximumX) : canvas.width / 2
+        let y = minimumY <= maximumY ? min(max(center.y, minimumY), maximumY) : canvas.height / 2
+        return CGPoint(x: x, y: y)
     }
 }

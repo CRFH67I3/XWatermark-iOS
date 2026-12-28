@@ -22,6 +22,7 @@ struct EditorSection<Content: View>: View {
 struct ImagePreview: View {
     let image: UIImage?
     var emptyIcon = "photo"
+    var onRotate: (() -> Void)? = nil
 
     var body: some View {
         ZStack {
@@ -43,5 +44,25 @@ struct ImagePreview: View {
         }
         .frame(maxWidth: .infinity)
         .aspectRatio(4 / 3, contentMode: .fit)
+        .overlay(alignment: .bottomTrailing) {
+            if let onRotate = onRotate {
+                Button(action: onRotate) {
+                    Image(systemName: "rotate.right")
+                        .font(.system(size: 17, weight: .semibold))
+                        .foregroundStyle(.primary)
+                        .frame(width: 44, height: 44)
+                        .background(.ultraThinMaterial, in: Circle())
+                        .overlay {
+                            Circle()
+                                .stroke(Color(uiColor: .separator), lineWidth: 0.5)
+                        }
+                }
+                .buttonStyle(.plain)
+                .disabled(image == nil)
+                .opacity(image == nil ? 0.45 : 1)
+                .padding(12)
+                .accessibilityLabel("Rotate photo clockwise")
+            }
+        }
     }
 }

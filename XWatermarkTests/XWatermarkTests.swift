@@ -7,7 +7,7 @@ final class XWatermarkTests: XCTestCase {
         let source = solidImage(size: CGSize(width: 640, height: 480))
         let output = ImageComposer.watermark(
             image: source,
-            text: "测试水印",
+            text: "Test Watermark",
             position: .bottomRight,
             opacity: 0.8,
             displayFontSize: 28
@@ -25,13 +25,21 @@ final class XWatermarkTests: XCTestCase {
             opacity: 0.8,
             displayFontSize: 28,
             textColor: .yellow,
-            rotationDegrees: -30,
+            rotationDegrees: 30,
             characterSpacing: 2,
             blockSpacing: 32,
             lineSpacing: 16
         )
 
         XCTAssertEqual(output.size, source.size)
+    }
+
+    func testClockwiseRotationSwapsDimensions() {
+        let source = solidImage(size: CGSize(width: 640, height: 480))
+        let rotated = ImageComposer.rotatedClockwise(source)
+
+        XCTAssertEqual(rotated.size.width, 480)
+        XCTAssertEqual(rotated.size.height, 640)
     }
 
     private func solidImage(size: CGSize) -> UIImage {

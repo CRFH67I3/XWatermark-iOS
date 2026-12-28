@@ -12,12 +12,12 @@ enum WatermarkPosition: String, CaseIterable, Identifiable, Codable {
 
     var title: String {
         switch self {
-        case .topLeft: return "左上"
-        case .topRight: return "右上"
-        case .center: return "居中"
-        case .bottomLeft: return "左下"
-        case .bottomRight: return "右下"
-        case .fullScreen: return "全屏"
+        case .topLeft: return "Top Left"
+        case .topRight: return "Top Right"
+        case .center: return "Center"
+        case .bottomLeft: return "Bottom Left"
+        case .bottomRight: return "Bottom Right"
+        case .fullScreen: return "Full Screen"
         }
     }
 
@@ -42,6 +42,21 @@ enum WatermarkPosition: String, CaseIterable, Identifiable, Codable {
 }
 
 enum ImageComposer {
+    static func rotatedClockwise(_ image: UIImage) -> UIImage {
+        let size = image.size
+        let rotatedSize = CGSize(width: size.height, height: size.width)
+        let format = UIGraphicsImageRendererFormat.default()
+        format.scale = image.scale
+        format.opaque = false
+        let renderer = UIGraphicsImageRenderer(size: rotatedSize, format: format)
+        return renderer.image { context in
+            let cgContext = context.cgContext
+            cgContext.translateBy(x: rotatedSize.width, y: 0)
+            cgContext.rotate(by: .pi / 2)
+            image.draw(in: CGRect(origin: .zero, size: size))
+        }
+    }
+
     static func watermark(
         image: UIImage,
         text: String,
@@ -201,11 +216,17 @@ enum ImageComposer {
         for row in -rows...rows {
             let y = CGFloat(row) * tileHeight
             let rowOffset = row.isMultiple(of: 2) ? 0 : tileWidth / 2
+            let isFlipped = !row.isMultiple(of: 2)
             for column in -columns...columns {
                 let x = CGFloat(column) * tileWidth + rowOffset
+                context.saveGState()
+                context.translateBy(x: x, y: y)
+                if isFlipped {
+                    context.rotate(by: .pi)
+                }
                 let rect = CGRect(
-                    x: x - textSize.width / 2,
-                    y: y - textSize.height / 2,
+                    x: -textSize.width / 2,
+                    y: -textSize.height / 2,
                     width: textSize.width,
                     height: textSize.height
                 )
@@ -215,6 +236,7 @@ enum ImageComposer {
                     attributes: attributes,
                     context: nil
                 )
+                context.restoreGState()
             }
         }
 

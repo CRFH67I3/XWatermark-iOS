@@ -4,27 +4,29 @@ import UIKit
 
 struct ExportActionBar: View {
     let image: UIImage?
+    let onSavePreset: () -> Void
+    let onApplyPreset: () -> Void
 
-    @State private var sharePayload: SharePayload?
     @State private var statusMessage: String?
 
     var body: some View {
-        HStack(spacing: 8) {
-            actionButton(title: "存入照片", systemImage: "square.and.arrow.down", prominent: true) {
+        VStack(spacing: 8) {
+            actionButton(title: "Save to Photos", systemImage: "square.and.arrow.down", prominent: true) {
                 saveToPhotos()
             }
-            actionButton(title: "分享", systemImage: "square.and.arrow.up") {
-                if let image {
-                    sharePayload = SharePayload(image: image)
+            .disabled(image == nil)
+
+            HStack(spacing: 8) {
+                actionButton(title: "Save Preset", systemImage: "bookmark") {
+                    onSavePreset()
+                }
+                actionButton(title: "Apply Preset", systemImage: "bookmark.fill") {
+                    onApplyPreset()
                 }
             }
         }
-        .disabled(image == nil)
-        .sheet(item: $sharePayload) { payload in
-            ActivityView(activityItems: [payload.image])
-        }
-        .alert("提示", isPresented: statusBinding) {
-            Button("好", role: .cancel) {}
+        .alert("Notice", isPresented: statusBinding) {
+            Button("OK", role: .cancel) {}
         } message: {
             Text(statusMessage ?? "")
         }
@@ -58,7 +60,7 @@ struct ExportActionBar: View {
         PhotoLibrarySaver.save(image) { result in
             switch result {
             case .success:
-                statusMessage = "已存入照片。"
+                statusMessage = "Saved to Photos."
             case .failure(let error):
                 statusMessage = error.localizedDescription
             }
@@ -86,21 +88,6 @@ private struct ExportButtonStyle: ButtonStyle {
             }
             .opacity(isEnabled ? (configuration.isPressed ? 0.72 : 1) : 0.42)
     }
-}
-
-private struct SharePayload: Identifiable {
-    let id = UUID()
-    let image: UIImage
-}
-
-struct ActivityView: UIViewControllerRepresentable {
-    let activityItems: [Any]
-
-    func makeUIViewController(context: Context) -> UIActivityViewController {
-        UIActivityViewController(activityItems: activityItems, applicationActivities: nil)
-    }
-
-    func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
 }
 
 enum PhotoLibrarySaver {
@@ -134,8 +121,8 @@ enum PhotoLibraryError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .permissionDenied: return "没有照片写入权限。"
-        case .saveFailed: return "照片保存失败。"
+        case .permissionDenied: return "Photo library write permission is missing."
+        case .saveFailed: return "Failed to save the photo."
         }
     }
 }

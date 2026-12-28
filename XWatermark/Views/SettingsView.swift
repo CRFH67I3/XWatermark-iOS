@@ -8,26 +8,26 @@ struct SettingsView: View {
 
     var body: some View {
         Form {
-            Section("存储") {
+            Section("Storage") {
                 Button {
                     clearLocalCache()
                 } label: {
-                    Label("清理本地缓存", systemImage: "trash")
+                    Label("Clear Local Cache", systemImage: "trash")
                 }
             }
 
-            Section("应用") {
-                LabeledContent("应用版本", value: appVersion)
+            Section("Application") {
+                LabeledContent("App Version", value: appVersion)
             }
 
-            Section("关于") {
+            Section("About") {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("X水印")
+                    Text(AppInfo.displayName)
                         .font(.headline)
-                    Text("本地运行的图片水印工具。")
+                    Text("A local photo watermark tool.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
-                    Text("本开源地址")
+                    Text("Open-source address")
                         .font(.subheadline.weight(.semibold))
                     Link(destination: openSourceURL) {
                         Text(openSourceURL.absoluteString)
@@ -37,10 +37,11 @@ struct SettingsView: View {
                 .padding(.vertical, 4)
             }
         }
-        .navigationTitle("设置")
+        .navigationTitle("Settings")
         .navigationBarTitleDisplayMode(.inline)
-        .alert("提示", isPresented: alertBinding) {
-            Button("好", role: .cancel) {}
+        .toolbar(.visible, for: .navigationBar)
+        .alert("Notice", isPresented: alertBinding) {
+            Button("OK", role: .cancel) {}
         } message: {
             Text(alertMessage ?? "")
         }
@@ -63,7 +64,7 @@ struct SettingsView: View {
         LocalCacheCleaner.clear()
         WatermarkSessionStore.clear()
         NotificationCenter.default.post(name: .watermarkCacheCleared, object: nil)
-        alertMessage = "已清理本地缓存。"
+        alertMessage = "Local cache cleared."
     }
 }
 

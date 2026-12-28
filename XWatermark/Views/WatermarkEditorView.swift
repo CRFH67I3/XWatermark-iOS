@@ -8,7 +8,7 @@ struct WatermarkEditorView: View {
     @State private var selectedPhoto: PhotosPickerItem?
     @State private var sourceImage: UIImage?
     @State private var outputImage: UIImage?
-    @State private var watermarkText = "X水印"
+    @State private var watermarkText = AppInfo.displayName
     @State private var position: WatermarkPosition = .bottomRight
     @State private var opacity = 0.86
     @State private var fontSize = 28.0
@@ -18,113 +18,131 @@ struct WatermarkEditorView: View {
     @State private var blockSpacing = 40.0
     @State private var lineSpacing = 20.0
     @State private var errorMessage: String?
+    @State private var presets: [WatermarkPreset] = []
+    @State private var presetName = ""
+    @State private var isSavingPreset = false
+    @State private var isShowingPresetList = false
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
-                ImagePreview(image: outputImage)
+        VStack(spacing: 0) {
+            previewArea
 
-                PhotosPicker(selection: $selectedPhoto, matching: .images) {
-                    Label("选择图片", systemImage: "photo.on.rectangle")
-                        .font(.body.weight(.semibold))
-                        .frame(maxWidth: .infinity, minHeight: 44)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 24) {
+                    PhotosPicker(selection: $selectedPhoto, matching: .images) {
+                        Label("Select Photo", systemImage: "photo.on.rectangle")
+                            .font(.body.weight(.semibold))
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                    }
+                    .buttonStyle(.borderedProminent)
+
+                    EditorSection(title: "Watermark") {
+                        TextField("Watermark Text", text: $watermarkText, axis: .vertical)
+                            .textFieldStyle(.roundedBorder)
+                            .lineLimit(1...3)
+
+                        ColorPicker("Font Color", selection: $textColor, supportsOpacity: false)
+
+                        HStack {
+                            Text("Position")
+                            Spacer()
+                            Picker("Position", selection: $position) {
+                                ForEach(WatermarkPosition.allCases) { position in
+                                    Text(position.title).tag(position)
+                                }
+                            }
+                            .pickerStyle(.menu)
+                        }
+
+                        VStack(alignment: .leading, spacing: 6) {
+                            HStack {
+                                Text("Direction")
+                                Spacer()
+                                Text("\(Int(rotation))°")
+                                    .foregroundStyle(.secondary)
+                            }
+                            Slider(value: $rotation, in: 0...180, step: 1)
+                        }
+
+                        if position == .fullScreen {
+                            VStack(alignment: .leading, spacing: 12) {
+                                Text("Density")
+                                    .font(.subheadline.weight(.semibold))
+
+                                VStack(alignment: .leading, spacing: 6) {
+                                    HStack {
+                                        Text("Character Spacing")
+                                        Spacer()
+                                        Text("\(Int(characterSpacing))")
+                                            .foregroundStyle(.secondary)
+                                    }
+                                    Slider(value: $characterSpacing, in: 0...20, step: 1)
+                                }
+
+                                VStack(alignment: .leading, spacing: 6) {
+                                    HStack {
+                                        Text("Block Spacing")
+                                        Spacer()
+                                        Text("\(Int(blockSpacing))")
+                                            .foregroundStyle(.secondary)
+                                    }
+                                    Slider(value: $blockSpacing, in: 0...200, step: 5)
+                                }
+
+                                VStack(alignment: .leading, spacing: 6) {
+                                    HStack {
+                                        Text("Line Spacing")
+                                        Spacer()
+                                        Text("\(Int(lineSpacing))")
+                                            .foregroundStyle(.secondary)
+                                    }
+                                    Slider(value: $lineSpacing, in: 0...200, step: 5)
+                                }
+                            }
+                        }
+
+                        VStack(alignment: .leading, spacing: 6) {
+                            HStack {
+                                Text("Font Size")
+                                Spacer()
+                                Text("\(Int(fontSize))")
+                                    .foregroundStyle(.secondary)
+                            }
+                            Slider(value: $fontSize, in: 16...56, step: 1)
+                        }
+
+                        VStack(alignment: .leading, spacing: 6) {
+                            HStack {
+                                Text("Opacity")
+                                Spacer()
+                                Text("\(Int(opacity * 100))%")
+                                    .foregroundStyle(.secondary)
+                            }
+                            Slider(value: $opacity, in: 0...1, step: 0.05)
+                        }
+                    }
+
+                    ExportActionBar(
+                        image: outputImage,
+                        onSavePreset: {
+                            presetName = suggestedPresetName()
+                            isSavingPreset = true
+                        },
+                        onApplyPreset: {
+                            isShowingPresetList = true
+                        }
+                    )
                 }
-                .buttonStyle(.borderedProminent)
-
-                EditorSection(title: "水印") {
-                    TextField("水印文字", text: $watermarkText, axis: .vertical)
-                        .textFieldStyle(.roundedBorder)
-                        .lineLimit(1...3)
-
-                    ColorPicker("字体颜色", selection: $textColor, supportsOpacity: false)
-
-                    HStack {
-                        Text("位置")
-                        Spacer()
-                        Picker("位置", selection: $position) {
-                            ForEach(WatermarkPosition.allCases) { position in
-                                Text(position.title).tag(position)
-                            }
-                        }
-                        .pickerStyle(.menu)
-                    }
-
-                    VStack(alignment: .leading, spacing: 6) {
-                        HStack {
-                            Text("方向")
-                            Spacer()
-                            Text("\(Int(rotation))°")
-                                .foregroundStyle(.secondary)
-                        }
-                        Slider(value: $rotation, in: -180...180, step: 1)
-                    }
-
-                    if position == .fullScreen {
-                        VStack(alignment: .leading, spacing: 12) {
-                            Text("密集度")
-                                .font(.subheadline.weight(.semibold))
-
-                            VStack(alignment: .leading, spacing: 6) {
-                                HStack {
-                                    Text("字间隔")
-                                    Spacer()
-                                    Text("\(Int(characterSpacing))")
-                                        .foregroundStyle(.secondary)
-                                }
-                                Slider(value: $characterSpacing, in: 0...20, step: 1)
-                            }
-
-                            VStack(alignment: .leading, spacing: 6) {
-                                HStack {
-                                    Text("段间隔")
-                                    Spacer()
-                                    Text("\(Int(blockSpacing))")
-                                        .foregroundStyle(.secondary)
-                                }
-                                Slider(value: $blockSpacing, in: 0...200, step: 5)
-                            }
-
-                            VStack(alignment: .leading, spacing: 6) {
-                                HStack {
-                                    Text("行间隔")
-                                    Spacer()
-                                    Text("\(Int(lineSpacing))")
-                                        .foregroundStyle(.secondary)
-                                }
-                                Slider(value: $lineSpacing, in: 0...200, step: 5)
-                            }
-                        }
-                    }
-
-                    VStack(alignment: .leading, spacing: 6) {
-                        HStack {
-                            Text("字号")
-                            Spacer()
-                            Text("\(Int(fontSize))")
-                                .foregroundStyle(.secondary)
-                        }
-                        Slider(value: $fontSize, in: 16...56, step: 1)
-                    }
-
-                    VStack(alignment: .leading, spacing: 6) {
-                        HStack {
-                            Text("不透明度")
-                            Spacer()
-                            Text("\(Int(opacity * 100))%")
-                                .foregroundStyle(.secondary)
-                        }
-                        Slider(value: $opacity, in: 0...1, step: 0.05)
-                    }
-                }
-
-                ExportActionBar(image: outputImage)
+                .padding(.horizontal, 16)
+                .padding(.bottom, 16)
             }
-            .padding(16)
         }
         .background(Color(uiColor: .systemGroupedBackground))
-        .navigationTitle("图片水印")
-        .navigationBarTitleDisplayMode(.inline)
-        .onAppear { restoreSession() }
+        .toolbar(.hidden, for: .navigationBar)
+        .onAppear {
+            restoreSession()
+            presets = WatermarkPresetStore.load()
+        }
         .onReceive(NotificationCenter.default.publisher(for: .watermarkCacheCleared)) { _ in
             resetSession()
         }
@@ -140,11 +158,56 @@ struct WatermarkEditorView: View {
         .onChange(of: characterSpacing) { _ in renderWatermark() }
         .onChange(of: blockSpacing) { _ in renderWatermark() }
         .onChange(of: lineSpacing) { _ in renderWatermark() }
-        .alert("无法载入图片", isPresented: errorBinding) {
-            Button("好", role: .cancel) {}
+        .alert("Unable to Load Photo", isPresented: errorBinding) {
+            Button("OK", role: .cancel) {}
         } message: {
             Text(errorMessage ?? "")
         }
+        .alert("Save Preset", isPresented: $isSavingPreset) {
+            TextField("Preset Name", text: $presetName)
+            Button("Save") {
+                savePreset()
+            }
+            Button("Cancel", role: .cancel) {
+                presetName = ""
+            }
+        } message: {
+            Text("Enter a name for this watermark preset.")
+        }
+        .sheet(isPresented: $isShowingPresetList) {
+            WatermarkPresetListView(
+                presets: presets,
+                onApply: applyPreset,
+                onDelete: deletePreset
+            )
+        }
+    }
+
+    private var previewArea: some View {
+        ZStack(alignment: .topTrailing) {
+            ImagePreview(image: outputImage, onRotate: rotatePhotoClockwise)
+
+            NavigationLink {
+                SettingsView()
+            } label: {
+                Image(systemName: "gearshape")
+                    .font(.system(size: 17, weight: .semibold))
+                    .foregroundStyle(.primary)
+                    .frame(width: 44, height: 44)
+                    .background(.ultraThinMaterial, in: Circle())
+                    .overlay {
+                        Circle()
+                            .stroke(Color(uiColor: .separator), lineWidth: 0.5)
+                    }
+            }
+            .buttonStyle(.plain)
+            .padding(12)
+            .accessibilityLabel("Settings")
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 8)
+        .padding(.bottom, 12)
+        .background(Color(uiColor: .systemGroupedBackground))
     }
 
     private var errorBinding: Binding<Bool> {
@@ -173,6 +236,14 @@ struct WatermarkEditorView: View {
                 }
             }
         }
+    }
+
+    private func rotatePhotoClockwise() {
+        guard let sourceImage = sourceImage else { return }
+        let rotated = ImageComposer.rotatedClockwise(sourceImage)
+        self.sourceImage = rotated
+        WatermarkSessionStore.saveSourceImage(rotated)
+        renderWatermark()
     }
 
     private func renderWatermark() {
@@ -226,41 +297,75 @@ struct WatermarkEditorView: View {
         else { return }
 
         sourceImage = image
-        watermarkText = settings.text
-        position = settings.position
-        opacity = settings.opacity
-        fontSize = settings.fontSize
-        rotation = settings.rotation
-        characterSpacing = settings.characterSpacing
-        blockSpacing = settings.blockSpacing
-        lineSpacing = settings.lineSpacing
-
-        let restoredColor = UIColor(
-            red: CGFloat(settings.colorRed),
-            green: CGFloat(settings.colorGreen),
-            blue: CGFloat(settings.colorBlue),
-            alpha: 1
-        )
-        textColor = Color(uiColor: restoredColor)
+        applySettings(settings)
         outputImage = WatermarkSessionStore.loadOutputImage() ?? ImageComposer.watermark(
             image: image,
             text: settings.text,
             position: settings.position,
             opacity: CGFloat(settings.opacity),
             displayFontSize: CGFloat(settings.fontSize),
-            textColor: restoredColor,
-            rotationDegrees: settings.rotation,
+            textColor: UIColor(
+                red: CGFloat(settings.colorRed),
+                green: CGFloat(settings.colorGreen),
+                blue: CGFloat(settings.colorBlue),
+                alpha: 1
+            ),
+            rotationDegrees: min(180, max(0, settings.rotation)),
             characterSpacing: settings.characterSpacing,
             blockSpacing: settings.blockSpacing,
             lineSpacing: settings.lineSpacing
         )
     }
 
+    private func applySettings(_ settings: WatermarkSettings) {
+        watermarkText = settings.text
+        position = settings.position
+        opacity = settings.opacity
+        fontSize = settings.fontSize
+        rotation = min(180, max(0, settings.rotation))
+        characterSpacing = settings.characterSpacing
+        blockSpacing = settings.blockSpacing
+        lineSpacing = settings.lineSpacing
+        textColor = Color(uiColor: UIColor(
+            red: CGFloat(settings.colorRed),
+            green: CGFloat(settings.colorGreen),
+            blue: CGFloat(settings.colorBlue),
+            alpha: 1
+        ))
+    }
+
+    private func suggestedPresetName() -> String {
+        var index = presets.count + 1
+        while presets.contains(where: { $0.name == "Preset \(index)" }) {
+            index += 1
+        }
+        return "Preset \(index)"
+    }
+
+    private func savePreset() {
+        let name = presetName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !name.isEmpty else { return }
+        if WatermarkPresetStore.add(name: name, settings: currentSettings()) != nil {
+            presets = WatermarkPresetStore.load()
+        }
+        presetName = ""
+    }
+
+    private func deletePreset(_ preset: WatermarkPreset) {
+        WatermarkPresetStore.delete(id: preset.id)
+        presets = WatermarkPresetStore.load()
+    }
+
+    private func applyPreset(_ preset: WatermarkPreset) {
+        applySettings(preset.settings)
+        renderWatermark()
+    }
+
     private func resetSession() {
         sourceImage = nil
         outputImage = nil
         selectedPhoto = nil
-        watermarkText = "X水印"
+        watermarkText = AppInfo.displayName
         position = .bottomRight
         opacity = 0.86
         fontSize = 28
@@ -273,8 +378,69 @@ struct WatermarkEditorView: View {
     }
 }
 
+struct WatermarkPresetListView: View {
+    @Environment(\.dismiss) private var dismiss
+    let presets: [WatermarkPreset]
+    let onApply: (WatermarkPreset) -> Void
+    let onDelete: (WatermarkPreset) -> Void
+
+    var body: some View {
+        NavigationStack {
+            Group {
+                if presets.isEmpty {
+                    VStack(spacing: 10) {
+                        Image(systemName: "bookmark.slash")
+                            .font(.system(size: 34))
+                        Text("No presets yet")
+                            .font(.headline)
+                        Text("Save a preset from the editor to reuse it on another photo.")
+                            .font(.subheadline)
+                            .multilineTextAlignment(.center)
+                    }
+                    .foregroundStyle(.secondary)
+                    .padding(24)
+                } else {
+                    List {
+                        ForEach(presets) { preset in
+                            Button {
+                                onApply(preset)
+                                dismiss()
+                            } label: {
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(preset.name)
+                                        .font(.body.weight(.semibold))
+                                    Text("\(preset.settings.position.title) | \(Int(preset.settings.fontSize)) pt | \(Int(preset.settings.opacity * 100))%")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                            }
+                            .buttonStyle(.plain)
+                            .swipeActions(edge: .trailing) {
+                                Button(role: .destructive) {
+                                    onDelete(preset)
+                                } label: {
+                                    Label("Delete", systemImage: "trash")
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            .navigationTitle("Presets")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Close") {
+                        dismiss()
+                    }
+                }
+            }
+        }
+    }
+}
+
 private enum PhotoLoadError: LocalizedError {
     case invalidImage
 
-    var errorDescription: String? { "所选文件不是可用的图片。" }
+    var errorDescription: String? { "The selected file is not a valid image." }
 }

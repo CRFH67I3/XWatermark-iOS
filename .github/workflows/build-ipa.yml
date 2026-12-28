@@ -28,12 +28,6 @@ jobs:
           xcodebuild -version
           swift --version
 
-      - name: Resolve Swift packages
-        run: |
-          xcodebuild -resolvePackageDependencies \
-            -project XiaoWaiStudio.xcodeproj \
-            -scheme XiaoWaiStudio
-
       - name: Build device app
         run: |
           set -euo pipefail

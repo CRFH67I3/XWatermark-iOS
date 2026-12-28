@@ -1,4 +1,3 @@
-import Controls
 import PhotosUI
 import SwiftUI
 import UIKit
@@ -12,7 +11,7 @@ struct WatermarkEditorView: View {
     @State private var opacity = 0.86
     @State private var fontSize = 28.0
     @State private var textColor = Color.white
-    @State private var rotation: Float = 0
+    @State private var rotation = 0.0
     @State private var errorMessage: String?
 
     var body: some View {
@@ -45,7 +44,15 @@ struct WatermarkEditorView: View {
                         .pickerStyle(.menu)
                     }
 
-                    WatermarkDirectionControl(rotation: $rotation)
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack {
+                            Text("方向")
+                            Spacer()
+                            Text("\(Int(rotation))°")
+                                .foregroundStyle(.secondary)
+                        }
+                        Slider(value: $rotation, in: -180...180, step: 1)
+                    }
 
                     VStack(alignment: .leading, spacing: 6) {
                         HStack {
@@ -119,7 +126,7 @@ struct WatermarkEditorView: View {
                         opacity: CGFloat(opacity),
                         displayFontSize: CGFloat(fontSize),
                         textColor: UIColor(textColor),
-                        rotationDegrees: Double(rotation)
+                        rotationDegrees: rotation
                     )
                 }
             } catch {
@@ -139,7 +146,7 @@ struct WatermarkEditorView: View {
             opacity: CGFloat(opacity),
             displayFontSize: CGFloat(fontSize),
             textColor: UIColor(textColor),
-            rotationDegrees: Double(rotation)
+            rotationDegrees: rotation
         )
     }
 }
@@ -148,37 +155,4 @@ private enum PhotoLoadError: LocalizedError {
     case invalidImage
 
     var errorDescription: String? { "所选文件不是可用的图片。" }
-}
-
-private struct WatermarkDirectionControl: View {
-    @Binding var rotation: Float
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("方向")
-            ArcKnob("方向", value: $rotation, range: -180...180, origin: 0)
-                .backgroundColor(Color(uiColor: .secondarySystemGroupedBackground))
-                .foregroundColor(AppPalette.coral)
-                .frame(width: 150, height: 150)
-                .frame(maxWidth: .infinity)
-                .accessibilityLabel("水印方向")
-                .accessibilityValue("\(Int(rotation.rounded())) 度")
-
-            HStack(spacing: 12) {
-                Text("\(Int(rotation.rounded()))°")
-                    .font(.system(.title3, design: .rounded))
-                    .monospacedDigit()
-                Button("归零") {
-                    rotation = 0
-                }
-                .font(.caption.weight(.semibold))
-                .buttonStyle(.bordered)
-                .controlSize(.small)
-            }
-
-            Text("按住圆盘拖动，调整水印文字的旋转方向")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-        }
-    }
 }

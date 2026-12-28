@@ -26,7 +26,6 @@
 		A00100000000000000000011 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000011 /* Assets.xcassets */; };
 		A00100000000000000000012 /* XiaoWaiStudioTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000013 /* XiaoWaiStudioTests.swift */; };
 		A00100000000000000000013 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000016 /* PrivacyInfo.xcprivacy */; };
-		A00100000000000000000014 /* Controls in Frameworks */ = {isa = PBXBuildFile; productRef = C00200000000000000000001 /* Controls */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -69,7 +68,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A00100000000000000000014 /* Controls in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -150,9 +148,6 @@
 			);
 			dependencies = (
 			);
-			packageProductDependencies = (
-				C00200000000000000000001 /* Controls */,
-			);
 			name = XiaoWaiStudio;
 			productName = XiaoWaiStudio;
 			productReference = B00100000000000000000014 /* XiaoWaiStudio.app */;
@@ -205,9 +200,6 @@
 				"zh-Hans",
 			);
 			mainGroup = C00100000000000000000004;
-			packageReferences = (
-				C00300000000000000000001 /* XCRemoteSwiftPackageReference "Controls" */,
-			);
 			productRefGroup = C00100000000000000000003 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -278,25 +270,6 @@
 			targetProxy = I00100000000000000000001 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
-
-/* Begin XCRemoteSwiftPackageReference section */
-		C00300000000000000000001 /* XCRemoteSwiftPackageReference "Controls" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/AudioKit/Controls.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.1.4;
-			};
-		};
-/* End XCRemoteSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		C00200000000000000000001 /* Controls */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = C00300000000000000000001 /* XCRemoteSwiftPackageReference "Controls" */;
-			productName = Controls;
-		};
-/* End XCSwiftPackageProductDependency section */
 
 /* Begin XCBuildConfiguration section */
 		G00100000000000000000001 /* Debug */ = {

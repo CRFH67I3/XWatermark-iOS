@@ -4,10 +4,6 @@ options:
   deploymentTarget:
     iOS: "16.0"
   createIntermediateGroups: true
-packages:
-  Controls:
-    url: https://github.com/AudioKit/Controls.git
-    from: 1.1.4
 settings:
   base:
     SWIFT_VERSION: "5.0"
@@ -20,8 +16,6 @@ targets:
       - path: XiaoWaiStudio
         excludes:
           - Supporting/Info.plist
-    dependencies:
-      - package: Controls
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.local.XiaoWaiStudio

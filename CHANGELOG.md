@@ -12,6 +12,7 @@ All notable changes to XWatermark are documented here.
 - Save Preset and Apply Preset buttons below the Save to Photos button.
 - Localized interface in Simplified Chinese and English; the app follows the system language. The app display name and photo-library usage descriptions are localized too.
 - Accessibility labels for all watermark sliders; debounced preview rendering avoids a full redraw on every slider tick.
+- CI now compiles the unit-test target before building the unsigned IPA.
 
 ### Changed
 

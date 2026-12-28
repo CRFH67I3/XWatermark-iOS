@@ -49,7 +49,8 @@ enum ImageComposer {
         opacity: CGFloat,
         displayFontSize: CGFloat,
         textColor: UIColor = .white,
-        rotationDegrees: Double = 0
+        rotationDegrees: Double = 0,
+        density: Double = 5
     ) -> UIImage {
         let format = UIGraphicsImageRendererFormat.default()
         format.scale = image.scale
@@ -96,6 +97,7 @@ enum ImageComposer {
                     textBounds: textBounds,
                     referenceScale: referenceScale,
                     angle: angle,
+                    density: density,
                     context: rendererContext.cgContext
                 )
                 return
@@ -171,14 +173,17 @@ enum ImageComposer {
         textBounds: CGRect,
         referenceScale: CGFloat,
         angle: CGFloat,
+        density: Double,
         context: CGContext
     ) {
         let textSize = CGSize(
             width: max(1, textBounds.width),
             height: max(1, textBounds.height)
         )
-        let horizontalGap = max(30 * referenceScale, textSize.width * 0.35)
-        let verticalGap = max(24 * referenceScale, textSize.height * 0.65)
+        let densityLevel = min(max(CGFloat(density), 1), 10)
+        let spacingScale = max(0.12, (11 - densityLevel) / 10)
+        let horizontalGap = max(8 * referenceScale, textSize.width * spacingScale * 0.6)
+        let verticalGap = max(8 * referenceScale, textSize.height * spacingScale)
         let tileWidth = textSize.width + horizontalGap
         let tileHeight = textSize.height + verticalGap
         let diagonal = sqrt(canvas.width * canvas.width + canvas.height * canvas.height)

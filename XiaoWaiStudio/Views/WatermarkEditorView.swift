@@ -12,6 +12,7 @@ struct WatermarkEditorView: View {
     @State private var fontSize = 28.0
     @State private var textColor = Color.white
     @State private var rotation = 0.0
+    @State private var density = 5.0
     @State private var errorMessage: String?
 
     var body: some View {
@@ -52,6 +53,18 @@ struct WatermarkEditorView: View {
                                 .foregroundStyle(.secondary)
                         }
                         Slider(value: $rotation, in: -180...180, step: 1)
+                    }
+
+                    if position == .fullScreen {
+                        VStack(alignment: .leading, spacing: 6) {
+                            HStack {
+                                Text("密集度")
+                                Spacer()
+                                Text("\(Int(density))")
+                                    .foregroundStyle(.secondary)
+                            }
+                            Slider(value: $density, in: 1...10, step: 1)
+                        }
                     }
 
                     VStack(alignment: .leading, spacing: 6) {
@@ -95,6 +108,7 @@ struct WatermarkEditorView: View {
         .onChange(of: fontSize) { _ in renderWatermark() }
         .onChange(of: textColor) { _ in renderWatermark() }
         .onChange(of: rotation) { _ in renderWatermark() }
+        .onChange(of: density) { _ in renderWatermark() }
         .alert("无法载入图片", isPresented: errorBinding) {
             Button("好", role: .cancel) {}
         } message: {
@@ -126,7 +140,8 @@ struct WatermarkEditorView: View {
                         opacity: CGFloat(opacity),
                         displayFontSize: CGFloat(fontSize),
                         textColor: UIColor(textColor),
-                        rotationDegrees: rotation
+                        rotationDegrees: rotation,
+                        density: density
                     )
                 }
             } catch {
@@ -146,7 +161,8 @@ struct WatermarkEditorView: View {
             opacity: CGFloat(opacity),
             displayFontSize: CGFloat(fontSize),
             textColor: UIColor(textColor),
-            rotationDegrees: rotation
+            rotationDegrees: rotation,
+            density: density
         )
     }
 }

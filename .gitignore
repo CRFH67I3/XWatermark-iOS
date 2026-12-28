@@ -3,3 +3,11 @@ build/
 DerivedData/
 *.xcuserstate
 xcuserdata/
+*.ipa
+*.xcarchive
+*.p12
+*.mobileprovision
+*.cer
+*.pem
+*.p8
+.env

@@ -65,7 +65,7 @@ enum WatermarkPresetStore {
             try FileManager.default.createDirectory(at: directoryURL, withIntermediateDirectories: true)
             let encoder = JSONEncoder()
             encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-            try encoder.encode(presets).write(to: fileURL, options: .atomic)
+            try encoder.encode(presets).write(to: fileURL, options: [.atomic, .completeFileProtection])
             return true
         } catch {
             return false

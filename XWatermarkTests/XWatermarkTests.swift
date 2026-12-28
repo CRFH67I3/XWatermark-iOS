@@ -42,6 +42,98 @@ final class XWatermarkTests: XCTestCase {
         XCTAssertEqual(rotated.size.height, 640)
     }
 
+    func testClockwiseRotationMovesLeftEdgeToTop() throws {
+        let source = twoToneImage()
+        let rotated = ImageComposer.rotatedClockwise(source)
+
+        let top = try XCTUnwrap(rgba(rotated, x: 1, y: 1))
+        let bottom = try XCTUnwrap(rgba(rotated, x: 1, y: 7))
+        XCTAssertGreaterThan(top.red, top.blue)
+        XCTAssertGreaterThan(bottom.blue, bottom.red)
+    }
+
+    func testWatermarkSettingsCodableRoundTrip() throws {
+        let settings = WatermarkSettings(
+            text: "Round Trip",
+            position: .fullScreen,
+            opacity: 0.42,
+            fontSize: 33,
+            rotation: 45,
+            characterSpacing: 3,
+            blockSpacing: 55,
+            lineSpacing: 25,
+            colorRed: 0.1,
+            colorGreen: 0.2,
+            colorBlue: 0.3
+        )
+        let data = try JSONEncoder().encode(settings)
+        let decoded = try JSONDecoder().decode(WatermarkSettings.self, from: data)
+
+        XCTAssertEqual(decoded.text, settings.text)
+        XCTAssertEqual(decoded.position, settings.position)
+        XCTAssertEqual(decoded.opacity, settings.opacity)
+        XCTAssertEqual(decoded.rotation, settings.rotation)
+        XCTAssertEqual(decoded.colorBlue, settings.colorBlue)
+    }
+
+    func testWatermarkPresetCodableRoundTrip() throws {
+        let settings = WatermarkSettings(
+            text: "Preset",
+            position: .center,
+            opacity: 0.8,
+            fontSize: 28,
+            rotation: 0,
+            characterSpacing: 0,
+            blockSpacing: 40,
+            lineSpacing: 20,
+            colorRed: 1,
+            colorGreen: 1,
+            colorBlue: 1
+        )
+        let preset = WatermarkPreset(name: "My Preset", settings: settings)
+        let data = try JSONEncoder().encode(preset)
+        let decoded = try JSONDecoder().decode(WatermarkPreset.self, from: data)
+
+        XCTAssertEqual(decoded.id, preset.id)
+        XCTAssertEqual(decoded.name, preset.name)
+        XCTAssertEqual(decoded.settings.text, settings.text)
+    }
+
+    private func twoToneImage() -> UIImage {
+        let format = UIGraphicsImageRendererFormat.default()
+        format.scale = 1
+        let renderer = UIGraphicsImageRenderer(size: CGSize(width: 10, height: 8), format: format)
+        return renderer.image { context in
+            let cg = context.cgContext
+            cg.setFillColor(UIColor.red.cgColor)
+            cg.fill(CGRect(x: 0, y: 0, width: 5, height: 8))
+            cg.setFillColor(UIColor.blue.cgColor)
+            cg.fill(CGRect(x: 5, y: 0, width: 5, height: 8))
+        }
+    }
+
+    private func rgba(_ image: UIImage, x: Int, y: Int) -> (red: Int, green: Int, blue: Int)? {
+        guard let cgImage = image.cgImage else { return nil }
+        let width = cgImage.width
+        let height = cgImage.height
+        var pixels = [UInt8](repeating: 0, count: width * height * 4)
+        let colorSpace = CGColorSpaceCreateDeviceRGB()
+        let info = CGImageAlphaInfo.premultipliedLast.rawValue
+        guard let context = CGContext(
+            data: &pixels,
+            width: width,
+            height: height,
+            bitsPerComponent: 8,
+            bytesPerRow: width * 4,
+            space: colorSpace,
+            bitmapInfo: info
+        ) else { return nil }
+        context.draw(cgImage, in: CGRect(x: 0, y: 0, width: width, height: height))
+        // CGContext rows are bottom-up; convert a top-left (x, y) to its row index.
+        let index = ((height - 1 - y) * width + x) * 4
+        return (Int(pixels[index]), Int(pixels[index + 1]), Int(pixels[index + 2]))
+    }
+
     private func solidImage(size: CGSize) -> UIImage {
         UIGraphicsImageRenderer(size: size).image { context in
             UIColor.systemRed.setFill()

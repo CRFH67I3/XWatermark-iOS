@@ -43,7 +43,7 @@ enum WatermarkSessionStore {
 
         do {
             try FileManager.default.createDirectory(at: directoryURL, withIntermediateDirectories: true)
-            try data.write(to: sourceImageURL, options: .atomic)
+            try data.write(to: sourceImageURL, options: [.atomic, .completeFileProtection])
         } catch {
             // A cache write failure must not block editing.
         }
@@ -53,9 +53,9 @@ enum WatermarkSessionStore {
         guard let directoryURL = directoryURL, let settingsURL = settingsURL else { return }
         do {
             try FileManager.default.createDirectory(at: directoryURL, withIntermediateDirectories: true)
-            try JSONEncoder().encode(settings).write(to: settingsURL, options: .atomic)
+            try JSONEncoder().encode(settings).write(to: settingsURL, options: [.atomic, .completeFileProtection])
             if let outputImageURL = outputImageURL, let data = outputImage?.pngData() {
-                try data.write(to: outputImageURL, options: .atomic)
+                try data.write(to: outputImageURL, options: [.atomic, .completeFileProtection])
             }
         } catch {
             // A cache write failure must not block editing.

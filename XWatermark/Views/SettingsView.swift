@@ -22,7 +22,7 @@ struct SettingsView: View {
 
             Section(NSLocalizedString("About", comment: "")) {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(AppInfo.displayName)
+                    Text(NSLocalizedString("App Display Name", comment: ""))
                         .font(.headline)
                     Text(NSLocalizedString("A local photo watermark tool.", comment: ""))
                         .font(.subheadline)
@@ -70,18 +70,9 @@ struct SettingsView: View {
 
 enum LocalCacheCleaner {
     static func clear() {
-        URLCache.shared.removeAllCachedResponses()
-
         let fileManager = FileManager.default
         clearDirectory(fileManager.urls(for: .cachesDirectory, in: .userDomainMask).first, fileManager: fileManager)
         clearDirectory(fileManager.temporaryDirectory, fileManager: fileManager)
-
-        if let applicationSupport = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask).first {
-            let legacyMaterialDirectory = applicationSupport.appendingPathComponent("MaterialLibrary", isDirectory: true)
-            if fileManager.fileExists(atPath: legacyMaterialDirectory.path) {
-                try? fileManager.removeItem(at: legacyMaterialDirectory)
-            }
-        }
     }
 
     private static func clearDirectory(_ directory: URL?, fileManager: FileManager) {

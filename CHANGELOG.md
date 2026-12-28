@@ -2,7 +2,7 @@
 
 All notable changes to XWatermark are documented here.
 
-## [Unreleased]
+## [0.2.0] - 2026-12-28
 
 ### Added
 
@@ -11,6 +11,7 @@ All notable changes to XWatermark are documented here.
 - Named watermark presets: save the current watermark settings as a preset and apply a saved preset to another photo. Presets are persisted locally in Application Support.
 - Save Preset and Apply Preset buttons below the Save to Photos button.
 - Localized interface in Simplified Chinese and English; the app follows the system language. The app display name and photo-library usage descriptions are localized too.
+- Accessibility labels for all watermark sliders; debounced preview rendering avoids a full redraw on every slider tick.
 
 ### Changed
 
@@ -19,14 +20,14 @@ All notable changes to XWatermark are documented here.
 - Full-screen watermark rows now alternate direction (180 degrees) and are staggered by half a tile.
 - Removed the Share button.
 - Source identifiers and file names remain English.
-- Continued: the last watermarked photo and all watermark settings are restored from a local cache on launch.
+- The last watermarked photo and all watermark settings are restored from a local cache on launch.
 
 ## [0.1.1] - 2026-07-24
 
 ### Added
 
 - MIT License for clear open-source reuse terms.
-- Bilingual README, contribution guide, security policy, and release notes.
+- README, contribution guide, security policy, and release notes.
 
 ### Changed
 

@@ -8,7 +8,7 @@ struct WatermarkEditorView: View {
     @State private var selectedPhoto: PhotosPickerItem?
     @State private var sourceImage: UIImage?
     @State private var outputImage: UIImage?
-    @State private var watermarkText = AppInfo.displayName
+    @State private var watermarkText = NSLocalizedString("Default Watermark Text", comment: "")
     @State private var position: WatermarkPosition = .bottomRight
     @State private var opacity = 0.86
     @State private var fontSize = 28.0
@@ -22,6 +22,8 @@ struct WatermarkEditorView: View {
     @State private var presetName = ""
     @State private var isSavingPreset = false
     @State private var isShowingPresetList = false
+    @State private var pendingRender: Task<Void, Never>?
+    @State private var photoLoadToken = UUID()
 
     var body: some View {
         VStack(spacing: 0) {
@@ -62,6 +64,7 @@ struct WatermarkEditorView: View {
                                     .foregroundStyle(.secondary)
                             }
                             Slider(value: $rotation, in: 0...180, step: 1)
+                                .accessibilityLabel(NSLocalizedString("Direction", comment: ""))
                         }
 
                         if position == .fullScreen {
@@ -77,6 +80,7 @@ struct WatermarkEditorView: View {
                                             .foregroundStyle(.secondary)
                                     }
                                     Slider(value: $characterSpacing, in: 0...20, step: 1)
+                                        .accessibilityLabel(NSLocalizedString("Character Spacing", comment: ""))
                                 }
 
                                 VStack(alignment: .leading, spacing: 6) {
@@ -87,6 +91,7 @@ struct WatermarkEditorView: View {
                                             .foregroundStyle(.secondary)
                                     }
                                     Slider(value: $blockSpacing, in: 0...200, step: 5)
+                                        .accessibilityLabel(NSLocalizedString("Block Spacing", comment: ""))
                                 }
 
                                 VStack(alignment: .leading, spacing: 6) {
@@ -97,6 +102,7 @@ struct WatermarkEditorView: View {
                                             .foregroundStyle(.secondary)
                                     }
                                     Slider(value: $lineSpacing, in: 0...200, step: 5)
+                                        .accessibilityLabel(NSLocalizedString("Line Spacing", comment: ""))
                                 }
                             }
                         }
@@ -109,6 +115,7 @@ struct WatermarkEditorView: View {
                                     .foregroundStyle(.secondary)
                             }
                             Slider(value: $fontSize, in: 16...56, step: 1)
+                                .accessibilityLabel(NSLocalizedString("Font Size", comment: ""))
                         }
 
                         VStack(alignment: .leading, spacing: 6) {
@@ -119,6 +126,7 @@ struct WatermarkEditorView: View {
                                     .foregroundStyle(.secondary)
                             }
                             Slider(value: $opacity, in: 0...1, step: 0.05)
+                                .accessibilityLabel(NSLocalizedString("Opacity", comment: ""))
                         }
                     }
 
@@ -146,18 +154,21 @@ struct WatermarkEditorView: View {
         .onReceive(NotificationCenter.default.publisher(for: .watermarkCacheCleared)) { _ in
             resetSession()
         }
+        .onDisappear {
+            pendingRender?.cancel()
+        }
         .onChange(of: selectedPhoto) { item in
             loadPhoto(item)
         }
-        .onChange(of: watermarkText) { _ in renderWatermark() }
-        .onChange(of: position) { _ in renderWatermark() }
-        .onChange(of: opacity) { _ in renderWatermark() }
-        .onChange(of: fontSize) { _ in renderWatermark() }
-        .onChange(of: textColor) { _ in renderWatermark() }
-        .onChange(of: rotation) { _ in renderWatermark() }
-        .onChange(of: characterSpacing) { _ in renderWatermark() }
-        .onChange(of: blockSpacing) { _ in renderWatermark() }
-        .onChange(of: lineSpacing) { _ in renderWatermark() }
+        .onChange(of: watermarkText) { _ in scheduleRender() }
+        .onChange(of: position) { _ in scheduleRender() }
+        .onChange(of: opacity) { _ in scheduleRender() }
+        .onChange(of: fontSize) { _ in scheduleRender() }
+        .onChange(of: textColor) { _ in scheduleRender() }
+        .onChange(of: rotation) { _ in scheduleRender() }
+        .onChange(of: characterSpacing) { _ in scheduleRender() }
+        .onChange(of: blockSpacing) { _ in scheduleRender() }
+        .onChange(of: lineSpacing) { _ in scheduleRender() }
         .alert(NSLocalizedString("Unable to Load Photo", comment: ""), isPresented: errorBinding) {
             Button(NSLocalizedString("OK", comment: ""), role: .cancel) {}
         } message: {
@@ -219,6 +230,8 @@ struct WatermarkEditorView: View {
 
     private func loadPhoto(_ item: PhotosPickerItem?) {
         guard let item else { return }
+        let token = UUID()
+        photoLoadToken = token
         Task {
             do {
                 guard let data = try await item.loadTransferable(type: Data.self),
@@ -226,15 +239,26 @@ struct WatermarkEditorView: View {
                     throw PhotoLoadError.invalidImage
                 }
                 await MainActor.run {
+                    guard photoLoadToken == token else { return }
                     sourceImage = image
                     WatermarkSessionStore.saveSourceImage(image)
                     renderWatermark()
                 }
             } catch {
                 await MainActor.run {
+                    guard photoLoadToken == token else { return }
                     errorMessage = error.localizedDescription
                 }
             }
+        }
+    }
+
+    private func scheduleRender() {
+        pendingRender?.cancel()
+        pendingRender = Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 120_000_000)
+            guard !Task.isCancelled else { return }
+            renderWatermark()
         }
     }
 
@@ -268,7 +292,12 @@ struct WatermarkEditorView: View {
         var green: CGFloat = 1
         var blue: CGFloat = 1
         var alpha: CGFloat = 1
-        UIColor(textColor).getRed(&red, green: &green, blue: &blue, alpha: &alpha)
+        let resolvedColor = UIColor(textColor).resolvedColor(with: UITraitCollection.current)
+        if !resolvedColor.getRed(&red, green: &green, blue: &blue, alpha: &alpha) {
+            red = 1
+            green = 1
+            blue = 1
+        }
 
         return WatermarkSettings(
             text: watermarkText,
@@ -286,7 +315,7 @@ struct WatermarkEditorView: View {
     }
 
     private func persistSession() {
-        guard let sourceImage else { return }
+        guard sourceImage != nil else { return }
         WatermarkSessionStore.save(settings: currentSettings(), outputImage: outputImage)
     }
 
@@ -358,14 +387,14 @@ struct WatermarkEditorView: View {
 
     private func applyPreset(_ preset: WatermarkPreset) {
         applySettings(preset.settings)
-        renderWatermark()
+        scheduleRender()
     }
 
     private func resetSession() {
         sourceImage = nil
         outputImage = nil
         selectedPhoto = nil
-        watermarkText = AppInfo.displayName
+        watermarkText = NSLocalizedString("Default Watermark Text", comment: "")
         position = .bottomRight
         opacity = 0.86
         fontSize = 28

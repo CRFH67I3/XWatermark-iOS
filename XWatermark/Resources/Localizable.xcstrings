@@ -816,6 +816,40 @@
           }
         }
       }
+    },
+    "App Display Name": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "XWatermark"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "X水印"
+          }
+        }
+      }
+    },
+    "Default Watermark Text": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "XWatermark"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "X水印"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

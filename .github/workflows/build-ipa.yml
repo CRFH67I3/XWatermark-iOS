@@ -17,7 +17,7 @@ concurrency:
 jobs:
   build:
     name: Build unsigned IPA
-    runs-on: macos-26-intel
+    runs-on: macos-26
     timeout-minutes: 30
 
     steps:
@@ -29,17 +29,16 @@ jobs:
           xcodebuild -version
           swift --version
 
-      - name: Compile unit tests
+      - name: Run unit tests
         run: |
           set -euo pipefail
-          xcodebuild build-for-testing \
+          SIMULATOR_ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for v in d.values() for x in v if x['name'].startswith('iPhone')))")
+          echo "Using simulator: $SIMULATOR_ID"
+          xcodebuild test \
             -project XWatermark.xcodeproj \
             -scheme XWatermark \
-            -destination 'generic/platform=iOS Simulator' \
-            -derivedDataPath "$RUNNER_TEMP/XWatermarkTestDerivedData" \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO \
-            DEVELOPMENT_TEAM=''
+            -destination "platform=iOS Simulator,id=$SIMULATOR_ID" \
+            -derivedDataPath "$RUNNER_TEMP/XWatermarkTestDerivedData"
 
       - name: Build device app
         run: |

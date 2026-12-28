@@ -19,6 +19,20 @@ struct WatermarkPreset: Codable, Identifiable {
     }
 }
 
+enum WatermarkPresetStoreError: LocalizedError {
+    case saveFailed
+    case deleteFailed
+
+    var errorDescription: String? {
+        switch self {
+        case .saveFailed:
+            return NSLocalizedString("Unable to save the preset. Please try again.", comment: "")
+        case .deleteFailed:
+            return NSLocalizedString("Unable to delete the preset. Please try again.", comment: "")
+        }
+    }
+}
+
 enum WatermarkPresetStore {
     private static let directoryName = "WatermarkPresets"
     private static let fileName = "presets.json"
@@ -40,35 +54,35 @@ enum WatermarkPresetStore {
     }
 
     @discardableResult
-    static func add(name: String, settings: WatermarkSettings) -> WatermarkPreset? {
+    static func add(name: String, settings: WatermarkSettings) throws -> WatermarkPreset {
         var presets = load()
         let preset = WatermarkPreset(name: name, settings: settings)
         presets.insert(preset, at: 0)
-        return persist(presets) ? preset : nil
+        do {
+            try persist(presets)
+            return preset
+        } catch {
+            throw WatermarkPresetStoreError.saveFailed
+        }
     }
 
-    static func delete(id: UUID) {
+    static func delete(id: UUID) throws {
         var presets = load()
         presets.removeAll { $0.id == id }
-        _ = persist(presets)
-    }
-
-    static func clear() {
-        guard let directoryURL = directoryURL else { return }
-        try? FileManager.default.removeItem(at: directoryURL)
-    }
-
-    @discardableResult
-    private static func persist(_ presets: [WatermarkPreset]) -> Bool {
-        guard let directoryURL = directoryURL, let fileURL = fileURL else { return false }
         do {
-            try FileManager.default.createDirectory(at: directoryURL, withIntermediateDirectories: true)
-            let encoder = JSONEncoder()
-            encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-            try encoder.encode(presets).write(to: fileURL, options: [.atomic, .completeFileProtection])
-            return true
+            try persist(presets)
         } catch {
-            return false
+            throw WatermarkPresetStoreError.deleteFailed
         }
+    }
+
+    private static func persist(_ presets: [WatermarkPreset]) throws {
+        guard let directoryURL = directoryURL, let fileURL = fileURL else {
+            throw WatermarkPresetStoreError.saveFailed
+        }
+        try FileManager.default.createDirectory(at: directoryURL, withIntermediateDirectories: true)
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        try encoder.encode(presets).write(to: fileURL, options: [.atomic, .completeFileProtection])
     }
 }

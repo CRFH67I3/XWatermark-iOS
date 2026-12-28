@@ -22,6 +22,7 @@ struct WatermarkEditorView: View {
     @State private var presetName = ""
     @State private var isSavingPreset = false
     @State private var isShowingPresetList = false
+    @State private var presetErrorMessage: String?
     @State private var pendingRender: Task<Void, Never>?
     @State private var photoLoadToken = UUID()
 
@@ -185,6 +186,11 @@ struct WatermarkEditorView: View {
         } message: {
             Text(NSLocalizedString("Enter a name for this watermark preset.", comment: ""))
         }
+        .alert(NSLocalizedString("Notice", comment: ""), isPresented: presetErrorBinding) {
+            Button(NSLocalizedString("OK", comment: ""), role: .cancel) {}
+        } message: {
+            Text(presetErrorMessage ?? "")
+        }
         .sheet(isPresented: $isShowingPresetList) {
             WatermarkPresetListView(
                 presets: presets,
@@ -228,6 +234,13 @@ struct WatermarkEditorView: View {
         )
     }
 
+    private var presetErrorBinding: Binding<Bool> {
+        Binding(
+            get: { presetErrorMessage != nil },
+            set: { if !$0 { presetErrorMessage = nil } }
+        )
+    }
+
     private func loadPhoto(_ item: PhotosPickerItem?) {
         guard let item else { return }
         let token = UUID()
@@ -235,7 +248,7 @@ struct WatermarkEditorView: View {
         Task {
             do {
                 guard let data = try await item.loadTransferable(type: Data.self),
-                      let image = UIImage(data: data) else {
+                      let image = ImageComposer.downsampledImage(from: data) else {
                     throw PhotoLoadError.invalidImage
                 }
                 await MainActor.run {
@@ -347,11 +360,12 @@ struct WatermarkEditorView: View {
     }
 
     private func applySettings(_ settings: WatermarkSettings) {
+        let settings = settings.normalized()
         watermarkText = settings.text
         position = settings.position
         opacity = settings.opacity
         fontSize = settings.fontSize
-        rotation = min(180, max(0, settings.rotation))
+        rotation = settings.rotation
         characterSpacing = settings.characterSpacing
         blockSpacing = settings.blockSpacing
         lineSpacing = settings.lineSpacing
@@ -373,15 +387,21 @@ struct WatermarkEditorView: View {
 
     private func savePreset() {
         let name = presetName.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !name.isEmpty else { return }
-        if WatermarkPresetStore.add(name: name, settings: currentSettings()) != nil {
+        guard !name.isEmpty else {
+            presetErrorMessage = NSLocalizedString("Enter a preset name.", comment: "")
+            return
+        }
+        do {
+            try WatermarkPresetStore.add(name: name, settings: currentSettings())
             presets = WatermarkPresetStore.load()
+        } catch {
+            presetErrorMessage = error.localizedDescription
         }
         presetName = ""
     }
 
-    private func deletePreset(_ preset: WatermarkPreset) {
-        WatermarkPresetStore.delete(id: preset.id)
+    private func deletePreset(_ preset: WatermarkPreset) throws {
+        try WatermarkPresetStore.delete(id: preset.id)
         presets = WatermarkPresetStore.load()
     }
 
@@ -411,7 +431,8 @@ struct WatermarkPresetListView: View {
     @Environment(\.dismiss) private var dismiss
     let presets: [WatermarkPreset]
     let onApply: (WatermarkPreset) -> Void
-    let onDelete: (WatermarkPreset) -> Void
+    let onDelete: (WatermarkPreset) throws -> Void
+    @State private var deleteErrorMessage: String?
 
     var body: some View {
         NavigationStack {
@@ -446,7 +467,11 @@ struct WatermarkPresetListView: View {
                             .buttonStyle(.plain)
                             .swipeActions(edge: .trailing) {
                                 Button(role: .destructive) {
-                                    onDelete(preset)
+                                    do {
+                                        try onDelete(preset)
+                                    } catch {
+                                        deleteErrorMessage = error.localizedDescription
+                                    }
                                 } label: {
                                     Label(NSLocalizedString("Delete", comment: ""), systemImage: "trash")
                                 }
@@ -464,7 +489,19 @@ struct WatermarkPresetListView: View {
                     }
                 }
             }
+            .alert(NSLocalizedString("Notice", comment: ""), isPresented: deleteErrorBinding) {
+                Button(NSLocalizedString("OK", comment: ""), role: .cancel) {}
+            } message: {
+                Text(deleteErrorMessage ?? "")
+            }
         }
+    }
+
+    private var deleteErrorBinding: Binding<Bool> {
+        Binding(
+            get: { deleteErrorMessage != nil },
+            set: { if !$0 { deleteErrorMessage = nil } }
+        )
     }
 }
 

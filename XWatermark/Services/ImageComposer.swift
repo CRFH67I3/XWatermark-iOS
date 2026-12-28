@@ -1,3 +1,4 @@
+import ImageIO
 import UIKit
 
 enum WatermarkPosition: String, CaseIterable, Identifiable, Codable {
@@ -42,6 +43,37 @@ enum WatermarkPosition: String, CaseIterable, Identifiable, Codable {
 }
 
 enum ImageComposer {
+    static let maxImportPixelSize: CGFloat = 4096
+
+    static func downsampledImage(from data: Data, maxPixelSize: CGFloat = maxImportPixelSize) -> UIImage? {
+        let sourceOptions = [kCGImageSourceShouldCache: false] as CFDictionary
+        guard let source = CGImageSourceCreateWithData(data as CFData, sourceOptions) else {
+            return nil
+        }
+
+        let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any]
+        let pixelWidth = (properties?[kCGImagePropertyPixelWidth] as? NSNumber)?.doubleValue ?? 0
+        let pixelHeight = (properties?[kCGImagePropertyPixelHeight] as? NSNumber)?.doubleValue ?? 0
+        if max(pixelWidth, pixelHeight) <= Double(maxPixelSize) {
+            return UIImage(data: data)
+        }
+
+        let thumbnailOptions: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceShouldCacheImmediately: true,
+            kCGImageSourceThumbnailMaxPixelSize: maxPixelSize
+        ]
+        guard let cgImage = CGImageSourceCreateThumbnailAtIndex(
+            source,
+            0,
+            thumbnailOptions as CFDictionary
+        ) else {
+            return nil
+        }
+        return UIImage(cgImage: cgImage)
+    }
+
     static func rotatedClockwise(_ image: UIImage) -> UIImage {
         let size = image.size
         let rotatedSize = CGSize(width: size.height, height: size.width)

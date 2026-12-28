@@ -2,6 +2,20 @@
 
 All notable changes to XWatermark are documented here.
 
+## [0.3.0] - 2026-12-28
+
+### Added
+
+- Session persistence now lives in Application Support, migrates existing cache data, validates decoded settings, and rejects stale rendered output.
+- Large photo imports are downsampled with ImageIO to a 4096-pixel maximum edge while preserving orientation.
+- Preset save and delete failures are reported to the user with localized notices.
+- Unit tests run on the macOS 26 arm64 runner before the unsigned IPA build.
+- README now documents requirements, Xcode setup, IPA build and signing, tests, and local data handling.
+
+### Changed
+
+- Marketing version is `0.3.0` and build number is `4`.
+
 ## [0.2.0] - 2026-12-28
 
 ### Added

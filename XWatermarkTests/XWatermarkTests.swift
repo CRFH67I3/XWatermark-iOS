@@ -99,6 +99,41 @@ final class XWatermarkTests: XCTestCase {
         XCTAssertEqual(decoded.settings.text, settings.text)
     }
 
+    func testSettingsNormalizationClampsValues() {
+        let settings = WatermarkSettings(
+            text: "Clamp",
+            position: .center,
+            opacity: 2,
+            fontSize: 5,
+            rotation: -30,
+            characterSpacing: 99,
+            blockSpacing: -1,
+            lineSpacing: 999,
+            colorRed: -1,
+            colorGreen: 2,
+            colorBlue: 0.5
+        ).normalized()
+
+        XCTAssertEqual(settings.opacity, 1)
+        XCTAssertEqual(settings.fontSize, 16)
+        XCTAssertEqual(settings.rotation, 0)
+        XCTAssertEqual(settings.characterSpacing, 20)
+        XCTAssertEqual(settings.blockSpacing, 0)
+        XCTAssertEqual(settings.lineSpacing, 200)
+        XCTAssertEqual(settings.colorRed, 0)
+        XCTAssertEqual(settings.colorGreen, 1)
+        XCTAssertEqual(settings.colorBlue, 0.5)
+    }
+
+    func testLargeImageIsDownsampledForImport() throws {
+        let source = solidImage(size: CGSize(width: 800, height: 600))
+        let data = try XCTUnwrap(source.pngData())
+        let small = try XCTUnwrap(ImageComposer.downsampledImage(from: data, maxPixelSize: 200))
+
+        XCTAssertLessThanOrEqual(max(small.size.width, small.size.height), 200)
+        XCTAssertGreaterThan(small.size.width, small.size.height)
+    }
+
     private func twoToneImage() -> UIImage {
         let format = UIGraphicsImageRendererFormat.default()
         format.scale = 1

@@ -12,7 +12,9 @@ struct WatermarkEditorView: View {
     @State private var fontSize = 28.0
     @State private var textColor = Color.white
     @State private var rotation = 0.0
-    @State private var density = 5.0
+    @State private var characterSpacing = 0.0
+    @State private var blockSpacing = 40.0
+    @State private var lineSpacing = 20.0
     @State private var errorMessage: String?
 
     var body: some View {
@@ -56,14 +58,39 @@ struct WatermarkEditorView: View {
                     }
 
                     if position == .fullScreen {
-                        VStack(alignment: .leading, spacing: 6) {
-                            HStack {
-                                Text("密集度")
-                                Spacer()
-                                Text("\(Int(density))")
-                                    .foregroundStyle(.secondary)
+                        VStack(alignment: .leading, spacing: 12) {
+                            Text("密集度")
+                                .font(.subheadline.weight(.semibold))
+
+                            VStack(alignment: .leading, spacing: 6) {
+                                HStack {
+                                    Text("字间隔")
+                                    Spacer()
+                                    Text("\(Int(characterSpacing))")
+                                        .foregroundStyle(.secondary)
+                                }
+                                Slider(value: $characterSpacing, in: 0...20, step: 1)
                             }
-                            Slider(value: $density, in: 1...10, step: 1)
+
+                            VStack(alignment: .leading, spacing: 6) {
+                                HStack {
+                                    Text("段间隔")
+                                    Spacer()
+                                    Text("\(Int(blockSpacing))")
+                                        .foregroundStyle(.secondary)
+                                }
+                                Slider(value: $blockSpacing, in: 0...200, step: 5)
+                            }
+
+                            VStack(alignment: .leading, spacing: 6) {
+                                HStack {
+                                    Text("行间隔")
+                                    Spacer()
+                                    Text("\(Int(lineSpacing))")
+                                        .foregroundStyle(.secondary)
+                                }
+                                Slider(value: $lineSpacing, in: 0...200, step: 5)
+                            }
                         }
                     }
 
@@ -108,7 +135,9 @@ struct WatermarkEditorView: View {
         .onChange(of: fontSize) { _ in renderWatermark() }
         .onChange(of: textColor) { _ in renderWatermark() }
         .onChange(of: rotation) { _ in renderWatermark() }
-        .onChange(of: density) { _ in renderWatermark() }
+        .onChange(of: characterSpacing) { _ in renderWatermark() }
+        .onChange(of: blockSpacing) { _ in renderWatermark() }
+        .onChange(of: lineSpacing) { _ in renderWatermark() }
         .alert("无法载入图片", isPresented: errorBinding) {
             Button("好", role: .cancel) {}
         } message: {
@@ -141,7 +170,9 @@ struct WatermarkEditorView: View {
                         displayFontSize: CGFloat(fontSize),
                         textColor: UIColor(textColor),
                         rotationDegrees: rotation,
-                        density: density
+                        characterSpacing: characterSpacing,
+                        blockSpacing: blockSpacing,
+                        lineSpacing: lineSpacing
                     )
                 }
             } catch {
@@ -162,7 +193,9 @@ struct WatermarkEditorView: View {
             displayFontSize: CGFloat(fontSize),
             textColor: UIColor(textColor),
             rotationDegrees: rotation,
-            density: density
+            characterSpacing: characterSpacing,
+            blockSpacing: blockSpacing,
+            lineSpacing: lineSpacing
         )
     }
 }

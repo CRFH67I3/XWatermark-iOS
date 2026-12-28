@@ -50,7 +50,9 @@ enum ImageComposer {
         displayFontSize: CGFloat,
         textColor: UIColor = .white,
         rotationDegrees: Double = 0,
-        density: Double = 5
+        characterSpacing: Double = 0,
+        blockSpacing: Double = 40,
+        lineSpacing: Double = 20
     ) -> UIImage {
         let format = UIGraphicsImageRendererFormat.default()
         format.scale = image.scale
@@ -76,7 +78,8 @@ enum ImageComposer {
             let attributes: [NSAttributedString.Key: Any] = [
                 .font: UIFont.systemFont(ofSize: fontSize, weight: .semibold),
                 .foregroundColor: textColor.withAlphaComponent(opacity),
-                .paragraphStyle: paragraph
+                .paragraphStyle: paragraph,
+                .kern: CGFloat(characterSpacing) * referenceScale
             ]
 
             let maximumWidth = max(80, canvas.width - (margin * 2) - (horizontalPadding * 2))
@@ -97,7 +100,8 @@ enum ImageComposer {
                     textBounds: textBounds,
                     referenceScale: referenceScale,
                     angle: angle,
-                    density: density,
+                    blockSpacing: blockSpacing,
+                    lineSpacing: lineSpacing,
                     context: rendererContext.cgContext
                 )
                 return
@@ -173,17 +177,16 @@ enum ImageComposer {
         textBounds: CGRect,
         referenceScale: CGFloat,
         angle: CGFloat,
-        density: Double,
+        blockSpacing: Double,
+        lineSpacing: Double,
         context: CGContext
     ) {
         let textSize = CGSize(
             width: max(1, textBounds.width),
             height: max(1, textBounds.height)
         )
-        let densityLevel = min(max(CGFloat(density), 1), 10)
-        let spacingScale = max(0.12, (11 - densityLevel) / 10)
-        let horizontalGap = max(8 * referenceScale, textSize.width * spacingScale * 0.6)
-        let verticalGap = max(8 * referenceScale, textSize.height * spacingScale)
+        let horizontalGap = max(0, CGFloat(blockSpacing) * referenceScale)
+        let verticalGap = max(0, CGFloat(lineSpacing) * referenceScale)
         let tileWidth = textSize.width + horizontalGap
         let tileHeight = textSize.height + verticalGap
         let diagonal = sqrt(canvas.width * canvas.width + canvas.height * canvas.height)

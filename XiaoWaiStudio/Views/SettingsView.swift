@@ -1,45 +1,56 @@
+import Foundation
 import SwiftUI
 
 struct SettingsView: View {
-    @EnvironmentObject private var store: MaterialStore
-    @State private var confirmsDeleteAll = false
-    @State private var errorMessage: String?
+    @State private var alertMessage: String?
+
+    private let openSourceURL = URL(string: "https://github.com/CRFH67I3/XiaoWaiStudio-iOS")!
 
     var body: some View {
-        NavigationStack {
-            Form {
-                Section("存储") {
-                    LabeledContent("本地素材", value: "\(store.items.count) 项")
-                    Button(role: .destructive) {
-                        confirmsDeleteAll = true
-                    } label: {
-                        Label("清空素材库", systemImage: "trash")
-                    }
-                    .disabled(store.items.isEmpty)
+        Form {
+            Section("存储") {
+                Button {
+                    clearLocalCache()
+                } label: {
+                    Label("清理本地缓存", systemImage: "trash")
                 }
+            }
 
-                Section("应用") {
-                    LabeledContent("版本", value: appVersion)
-                    LabeledContent("处理方式", value: "本地")
-                }
+            Section("应用") {
+                LabeledContent("应用版本", value: appVersion)
             }
-            .navigationTitle("设置")
-            .confirmationDialog(
-                "确定清空全部本地素材？",
-                isPresented: $confirmsDeleteAll,
-                titleVisibility: .visible
-            ) {
-                Button("清空素材库", role: .destructive) {
-                    deleteAll()
+
+            Section("关于") {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("X工作台")
+                        .font(.headline)
+                    Text("本地运行的图片水印工具。")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                    Text("本开源地址")
+                        .font(.subheadline.weight(.semibold))
+                    Link(destination: openSourceURL) {
+                        Text(openSourceURL.absoluteString)
+                            .font(.footnote)
+                    }
                 }
-                Button("取消", role: .cancel) {}
-            }
-            .alert("操作失败", isPresented: errorBinding) {
-                Button("好", role: .cancel) {}
-            } message: {
-                Text(errorMessage ?? "")
+                .padding(.vertical, 4)
             }
         }
+        .navigationTitle("设置")
+        .navigationBarTitleDisplayMode(.inline)
+        .alert("提示", isPresented: alertBinding) {
+            Button("好", role: .cancel) {}
+        } message: {
+            Text(alertMessage ?? "")
+        }
+    }
+
+    private var alertBinding: Binding<Bool> {
+        Binding(
+            get: { alertMessage != nil },
+            set: { if !$0 { alertMessage = nil } }
+        )
     }
 
     private var appVersion: String {
@@ -48,18 +59,34 @@ struct SettingsView: View {
         return [version, build.map { "(\($0))" }].compactMap { $0 }.joined(separator: " ")
     }
 
-    private var errorBinding: Binding<Bool> {
-        Binding(
-            get: { errorMessage != nil },
-            set: { if !$0 { errorMessage = nil } }
-        )
+    private func clearLocalCache() {
+        LocalCacheCleaner.clear()
+        alertMessage = "已清理本地缓存。"
+    }
+}
+
+enum LocalCacheCleaner {
+    static func clear() {
+        URLCache.shared.removeAllCachedResponses()
+
+        let fileManager = FileManager.default
+        clearDirectory(fileManager.urls(for: .cachesDirectory, in: .userDomainMask).first, fileManager: fileManager)
+        clearDirectory(fileManager.temporaryDirectory, fileManager: fileManager)
+
+        if let applicationSupport = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask).first {
+            let legacyMaterialDirectory = applicationSupport.appendingPathComponent("MaterialLibrary", isDirectory: true)
+            if fileManager.fileExists(atPath: legacyMaterialDirectory.path) {
+                try? fileManager.removeItem(at: legacyMaterialDirectory)
+            }
+        }
     }
 
-    private func deleteAll() {
-        do {
-            try store.deleteAll()
-        } catch {
-            errorMessage = error.localizedDescription
+    private static func clearDirectory(_ directory: URL?, fileManager: FileManager) {
+        guard let directory,
+              let contents = try? fileManager.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)
+        else { return }
+        for item in contents {
+            try? fileManager.removeItem(at: item)
         }
     }
 }

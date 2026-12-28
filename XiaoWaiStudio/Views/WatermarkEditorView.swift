@@ -6,7 +6,7 @@ struct WatermarkEditorView: View {
     @State private var selectedPhoto: PhotosPickerItem?
     @State private var sourceImage: UIImage?
     @State private var outputImage: UIImage?
-    @State private var watermarkText = "小歪工作台"
+    @State private var watermarkText = "X工作台"
     @State private var position: WatermarkPosition = .bottomRight
     @State private var opacity = 0.86
     @State private var fontSize = 28.0
@@ -111,15 +111,11 @@ struct WatermarkEditorView: View {
                             Text("\(Int(opacity * 100))%")
                                 .foregroundStyle(.secondary)
                         }
-                        Slider(value: $opacity, in: 0.2...1, step: 0.05)
+                        Slider(value: $opacity, in: 0...1, step: 0.05)
                     }
                 }
 
-                ExportActionBar(
-                    image: outputImage,
-                    title: watermarkText.isEmpty ? "水印图片" : watermarkText,
-                    kind: .watermarkedImage
-                )
+                ExportActionBar(image: outputImage)
             }
             .padding(16)
         }

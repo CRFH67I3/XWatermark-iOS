@@ -23,7 +23,7 @@ By contributing, you agree that your contribution is licensed under the project'
 
 ## 中文
 
-感谢你考虑为小歪工作台贡献代码。
+感谢你考虑为X工作台贡献代码。
 
 1. 新建 Issue 前，请先搜索是否已有相同问题。
 2. 涉及较大功能或行为调整时，请先创建 Issue 对齐范围。

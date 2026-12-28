@@ -4,22 +4,13 @@ import UIKit
 
 struct ExportActionBar: View {
     let image: UIImage?
-    let title: String
-    let kind: MaterialKind
-    var allowsLibrarySave = true
 
-    @EnvironmentObject private var store: MaterialStore
     @State private var sharePayload: SharePayload?
     @State private var statusMessage: String?
 
     var body: some View {
         HStack(spacing: 8) {
-            if allowsLibrarySave {
-                actionButton(title: "存入素材", systemImage: "tray.and.arrow.down", prominent: true) {
-                    saveToLibrary()
-                }
-            }
-            actionButton(title: "存入照片", systemImage: "square.and.arrow.down") {
+            actionButton(title: "存入照片", systemImage: "square.and.arrow.down", prominent: true) {
                 saveToPhotos()
             }
             actionButton(title: "分享", systemImage: "square.and.arrow.up") {
@@ -60,16 +51,6 @@ struct ExportActionBar: View {
                 .frame(maxWidth: .infinity, minHeight: 44)
         }
         .buttonStyle(ExportButtonStyle(prominent: prominent))
-    }
-
-    private func saveToLibrary() {
-        guard let image else { return }
-        do {
-            try store.save(image: image, title: title, kind: kind)
-            statusMessage = "已存入素材库。"
-        } catch {
-            statusMessage = error.localizedDescription
-        }
     }
 
     private func saveToPhotos() {

@@ -1,21 +1,24 @@
-# XiaoWaiStudio / 小歪工作台
+# XiaoWaiStudio / X工作台
 
 [English](#english) | [中文](#中文)
 
-XiaoWaiStudio is a native SwiftUI toolkit for composing images, watermarks, QR codes, and business cards on iPhone and iPad. It supports iOS 16 and later and has no third-party runtime dependencies.
+XiaoWaiStudio is a native SwiftUI photo watermark app for iPhone and iPad. It opens directly to the 图片水印 page, supports iOS 16 and later, and has no third-party runtime dependencies.
 
-小歪工作台是一个原生 SwiftUI 图片设计工具，可在 iPhone 和 iPad 上制作水印、二维码和电子名片，支持 iOS 16 及以上系统，且不依赖第三方运行时库。
+X工作台是一个原生 SwiftUI 图片水印工具，支持 iPhone 与 iPad、iOS 16 及以上系统，不依赖第三方运行时库。
 
 ## English
 
 ### Features
 
-- Import images and add text watermarks with configurable position (including full-screen tiling with character, block, and line spacing), font color, size, opacity, and rotation.
-- Generate QR codes and choose their colors.
-- Design business cards and export high-resolution images.
-- Manage a local material library with preview, sharing, photo-library save, and deletion actions.
-- Use a responsive interface designed for both iPhone and iPad.
-- Build and test with the included Swift unit tests.
+- Opens directly to the 图片水印 editor; there is no bottom tab bar.
+- Import a photo with PhotosPicker and add text watermarks.
+- Position: top-left, top-right, center, bottom-left, bottom-right, and full-screen tiling.
+- Font color, font size, opacity (0–100%), and rotation (-180°...180°).
+- Full-screen density: character spacing, block spacing (gap between repeated copies in a row), and line spacing.
+- Save to Photos or share the result.
+- Top-right Settings button opens a page with clear-local-cache, app version, and About (with the open-source address).
+
+Open-source address: https://github.com/CRFH67I3/XiaoWaiStudio-iOS
 
 ### Requirements
 
@@ -61,7 +64,7 @@ xcodebuild test \
 
 ### Privacy and Security
 
-XiaoWaiStudio works with the images and materials you choose on your device. Review [SECURITY.md](SECURITY.md) before reporting a vulnerability.
+X工作台 works only with the photos you choose on your device. Review [SECURITY.md](SECURITY.md) before reporting a vulnerability.
 
 ### Contributing
 
@@ -75,12 +78,15 @@ Distributed under the [MIT License](LICENSE).
 
 ### 功能
 
-- 导入图片，并调整文字水印的位置（含全屏平铺及字间隔/段间隔/行间隔）、字体颜色、字号、透明度和方向。
-- 生成二维码并自定义颜色。
-- 编辑电子名片并导出高清图片。
-- 管理本地素材库，支持预览、分享、保存到照片和删除。
-- 提供适配 iPhone 与 iPad 的响应式界面。
-- 包含 Swift 单元测试，可直接构建和验证。
+- 打开即进入「图片水印」页面，没有底部标签栏。
+- 通过系统照片选择器导入图片，添加文字水印。
+- 位置：左上、右上、居中、左下、右下、全屏。
+- 字体颜色、字号、不透明度（0–100%）、方向（-180°~180°）。
+- 全屏密集度：字间隔、段间隔（同一行相邻重复水印副本的间距）、行间隔。
+- 存入照片或分享。
+- 右上角设置按钮：清理本地缓存、应用版本、关于（含本开源地址）。
+
+本开源地址：https://github.com/CRFH67I3/XiaoWaiStudio-iOS
 
 ### 环境要求
 
@@ -126,7 +132,7 @@ xcodebuild test \
 
 ### 隐私与安全
 
-小歪工作台仅处理你在设备上选择的图片和本地素材。报告安全问题前，请先阅读 [SECURITY.md](SECURITY.md)。
+X工作台仅处理你在设备上选择的图片。报告安全问题前，请先阅读 [SECURITY.md](SECURITY.md)。
 
 ### 参与贡献
 

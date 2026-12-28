@@ -11,17 +11,8 @@
 		A00100000000000000000002 /* AppRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000002 /* AppRootView.swift */; };
 		A00100000000000000000003 /* ExportActionBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000003 /* ExportActionBar.swift */; };
 		A00100000000000000000004 /* EditorComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000004 /* EditorComponents.swift */; };
-		A00100000000000000000005 /* MaterialItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000005 /* MaterialItem.swift */; };
-		A00100000000000000000006 /* BusinessCardDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000006 /* BusinessCardDraft.swift */; };
 		A00100000000000000000007 /* ImageComposer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000007 /* ImageComposer.swift */; };
-		A00100000000000000000008 /* QRCodeGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000008 /* QRCodeGenerator.swift */; };
-		A00100000000000000000009 /* BusinessCardRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000009 /* BusinessCardRenderer.swift */; };
-		A0010000000000000000000A /* MaterialStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010000000000000000000A /* MaterialStore.swift */; };
-		A0010000000000000000000B /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010000000000000000000B /* DashboardView.swift */; };
 		A0010000000000000000000C /* WatermarkEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010000000000000000000C /* WatermarkEditorView.swift */; };
-		A0010000000000000000000D /* QRCodeEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010000000000000000000D /* QRCodeEditorView.swift */; };
-		A0010000000000000000000E /* BusinessCardEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010000000000000000000E /* BusinessCardEditorView.swift */; };
-		A0010000000000000000000F /* MaterialLibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010000000000000000000F /* MaterialLibraryView.swift */; };
 		A00100000000000000000010 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000010 /* SettingsView.swift */; };
 		A00100000000000000000011 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000011 /* Assets.xcassets */; };
 		A00100000000000000000012 /* XiaoWaiStudioTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000013 /* XiaoWaiStudioTests.swift */; };
@@ -43,17 +34,8 @@
 		B00100000000000000000002 /* AppRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/AppRootView.swift; sourceTree = "<group>"; };
 		B00100000000000000000003 /* ExportActionBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components/ExportActionBar.swift; sourceTree = "<group>"; };
 		B00100000000000000000004 /* EditorComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components/EditorComponents.swift; sourceTree = "<group>"; };
-		B00100000000000000000005 /* MaterialItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/MaterialItem.swift; sourceTree = "<group>"; };
-		B00100000000000000000006 /* BusinessCardDraft.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/BusinessCardDraft.swift; sourceTree = "<group>"; };
 		B00100000000000000000007 /* ImageComposer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/ImageComposer.swift; sourceTree = "<group>"; };
-		B00100000000000000000008 /* QRCodeGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/QRCodeGenerator.swift; sourceTree = "<group>"; };
-		B00100000000000000000009 /* BusinessCardRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/BusinessCardRenderer.swift; sourceTree = "<group>"; };
-		B0010000000000000000000A /* MaterialStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stores/MaterialStore.swift; sourceTree = "<group>"; };
-		B0010000000000000000000B /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/DashboardView.swift; sourceTree = "<group>"; };
 		B0010000000000000000000C /* WatermarkEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/WatermarkEditorView.swift; sourceTree = "<group>"; };
-		B0010000000000000000000D /* QRCodeEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/QRCodeEditorView.swift; sourceTree = "<group>"; };
-		B0010000000000000000000E /* BusinessCardEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/BusinessCardEditorView.swift; sourceTree = "<group>"; };
-		B0010000000000000000000F /* MaterialLibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/MaterialLibraryView.swift; sourceTree = "<group>"; };
 		B00100000000000000000010 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/SettingsView.swift; sourceTree = "<group>"; };
 		B00100000000000000000011 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Resources/Assets.xcassets; sourceTree = "<group>"; };
 		B00100000000000000000012 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Supporting/Info.plist; sourceTree = "<group>"; };
@@ -88,17 +70,8 @@
 				B00100000000000000000002 /* AppRootView.swift */,
 				B00100000000000000000003 /* ExportActionBar.swift */,
 				B00100000000000000000004 /* EditorComponents.swift */,
-				B00100000000000000000005 /* MaterialItem.swift */,
-				B00100000000000000000006 /* BusinessCardDraft.swift */,
 				B00100000000000000000007 /* ImageComposer.swift */,
-				B00100000000000000000008 /* QRCodeGenerator.swift */,
-				B00100000000000000000009 /* BusinessCardRenderer.swift */,
-				B0010000000000000000000A /* MaterialStore.swift */,
-				B0010000000000000000000B /* DashboardView.swift */,
 				B0010000000000000000000C /* WatermarkEditorView.swift */,
-				B0010000000000000000000D /* QRCodeEditorView.swift */,
-				B0010000000000000000000E /* BusinessCardEditorView.swift */,
-				B0010000000000000000000F /* MaterialLibraryView.swift */,
 				B00100000000000000000010 /* SettingsView.swift */,
 				B00100000000000000000011 /* Assets.xcassets */,
 				B00100000000000000000012 /* Info.plist */,
@@ -238,17 +211,8 @@
 				A00100000000000000000002 /* AppRootView.swift in Sources */,
 				A00100000000000000000003 /* ExportActionBar.swift in Sources */,
 				A00100000000000000000004 /* EditorComponents.swift in Sources */,
-				A00100000000000000000005 /* MaterialItem.swift in Sources */,
-				A00100000000000000000006 /* BusinessCardDraft.swift in Sources */,
 				A00100000000000000000007 /* ImageComposer.swift in Sources */,
-				A00100000000000000000008 /* QRCodeGenerator.swift in Sources */,
-				A00100000000000000000009 /* BusinessCardRenderer.swift in Sources */,
-				A0010000000000000000000A /* MaterialStore.swift in Sources */,
-				A0010000000000000000000B /* DashboardView.swift in Sources */,
 				A0010000000000000000000C /* WatermarkEditorView.swift in Sources */,
-				A0010000000000000000000D /* QRCodeEditorView.swift in Sources */,
-				A0010000000000000000000E /* BusinessCardEditorView.swift in Sources */,
-				A0010000000000000000000F /* MaterialLibraryView.swift in Sources */,
 				A00100000000000000000010 /* SettingsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

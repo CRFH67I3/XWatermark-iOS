@@ -1,10 +1,10 @@
-# XiaoWaiStudio / X工作台
+# XWatermark / X水印
 
 [English](#english) | [中文](#中文)
 
-XiaoWaiStudio is a native SwiftUI photo watermark app for iPhone and iPad. It opens directly to the 图片水印 page, supports iOS 16 and later, and has no third-party runtime dependencies.
+XWatermark is a native SwiftUI photo watermark app for iPhone and iPad. It opens directly to the 图片水印 page, supports iOS 16 and later, and has no third-party runtime dependencies.
 
-X工作台是一个原生 SwiftUI 图片水印工具，支持 iPhone 与 iPad、iOS 16 及以上系统，不依赖第三方运行时库。
+X水印是一个原生 SwiftUI 图片水印工具，支持 iPhone 与 iPad、iOS 16 及以上系统，不依赖第三方运行时库。
 
 ## English
 
@@ -16,9 +16,10 @@ X工作台是一个原生 SwiftUI 图片水印工具，支持 iPhone 与 iPad、
 - Font color, font size, opacity (0–100%), and rotation (-180°...180°).
 - Full-screen density: character spacing, block spacing (gap between repeated copies in a row), and line spacing.
 - Save to Photos or share the result.
+- The last watermarked photo and all watermark settings are cached locally; the next launch restores them so you can keep editing.
 - Top-right Settings button opens a page with clear-local-cache, app version, and About (with the open-source address).
 
-Open-source address: https://github.com/CRFH67I3/XiaoWaiStudio-iOS
+Open-source address: https://github.com/CRFH67I3/XWatermark-iOS
 
 ### Requirements
 
@@ -28,10 +29,10 @@ Open-source address: https://github.com/CRFH67I3/XiaoWaiStudio-iOS
 
 ### Run from Xcode
 
-1. Open `XiaoWaiStudio.xcodeproj` in Xcode.
+1. Open `XWatermark.xcodeproj` in Xcode.
 2. Select your Apple Developer Team under **Signing & Capabilities**.
-3. Replace `com.local.XiaoWaiStudio` with a unique bundle identifier owned by your team.
-4. Select a simulator or registered device and run the `XiaoWaiStudio` scheme.
+3. Replace `com.local.XWatermark` with a unique bundle identifier owned by your team.
+4. Select a simulator or registered device and run the `XWatermark` scheme.
 
 The repository also includes `project.yml`. After installing XcodeGen, run `xcodegen generate` to regenerate the Xcode project.
 
@@ -57,14 +58,14 @@ GitHub Actions also produces an unsigned IPA for every push to `main` and for ma
 
 ```bash
 xcodebuild test \
-  -project XiaoWaiStudio.xcodeproj \
-  -scheme XiaoWaiStudio \
+  -project XWatermark.xcodeproj \
+  -scheme XWatermark \
   -destination 'platform=iOS Simulator,name=iPhone 16'
 ```
 
 ### Privacy and Security
 
-X工作台 works only with the photos you choose on your device. Review [SECURITY.md](SECURITY.md) before reporting a vulnerability.
+X水印 works only with the photos you choose on your device. Review [SECURITY.md](SECURITY.md) before reporting a vulnerability.
 
 ### Contributing
 
@@ -84,9 +85,10 @@ Distributed under the [MIT License](LICENSE).
 - 字体颜色、字号、不透明度（0–100%）、方向（-180°~180°）。
 - 全屏密集度：字间隔、段间隔（同一行相邻重复水印副本的间距）、行间隔。
 - 存入照片或分享。
+- 最近一次加水印的照片和全部水印设置会保存在本地缓存；下次打开自动恢复，可在此基础上继续修改。
 - 右上角设置按钮：清理本地缓存、应用版本、关于（含本开源地址）。
 
-本开源地址：https://github.com/CRFH67I3/XiaoWaiStudio-iOS
+本开源地址：https://github.com/CRFH67I3/XWatermark-iOS
 
 ### 环境要求
 
@@ -96,10 +98,10 @@ Distributed under the [MIT License](LICENSE).
 
 ### 使用 Xcode 运行
 
-1. 使用 Xcode 打开 `XiaoWaiStudio.xcodeproj`。
+1. 使用 Xcode 打开 `XWatermark.xcodeproj`。
 2. 在 **Signing & Capabilities** 中选择自己的 Apple Developer Team。
-3. 将 `com.local.XiaoWaiStudio` 修改为该团队拥有的唯一 Bundle Identifier。
-4. 选择模拟器或已登记设备，运行 `XiaoWaiStudio` scheme。
+3. 将 `com.local.XWatermark` 修改为该团队拥有的唯一 Bundle Identifier。
+4. 选择模拟器或已登记设备，运行 `XWatermark` scheme。
 
 仓库同时提供 `project.yml`。安装 XcodeGen 后，可执行 `xcodegen generate` 重新生成 Xcode 工程。
 
@@ -125,14 +127,14 @@ DEVELOPMENT_TEAM=<你的 Team ID> EXPORT_METHOD=app-store-connect bash scripts/b
 
 ```bash
 xcodebuild test \
-  -project XiaoWaiStudio.xcodeproj \
-  -scheme XiaoWaiStudio \
+  -project XWatermark.xcodeproj \
+  -scheme XWatermark \
   -destination 'platform=iOS Simulator,name=iPhone 16'
 ```
 
 ### 隐私与安全
 
-X工作台仅处理你在设备上选择的图片。报告安全问题前，请先阅读 [SECURITY.md](SECURITY.md)。
+X水印仅处理你在设备上选择的图片。报告安全问题前，请先阅读 [SECURITY.md](SECURITY.md)。
 
 ### 参与贡献
 

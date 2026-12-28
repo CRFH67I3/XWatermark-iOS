@@ -5,7 +5,7 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 BUILD_DIR="$ROOT_DIR/build"
-ARCHIVE_PATH="$BUILD_DIR/XiaoWaiStudio.xcarchive"
+ARCHIVE_PATH="$BUILD_DIR/XWatermark.xcarchive"
 EXPORT_PATH="$BUILD_DIR/ipa"
 EXPORT_OPTIONS="$BUILD_DIR/ExportOptions.plist"
 EXPORT_METHOD="${EXPORT_METHOD:-development}"
@@ -16,8 +16,8 @@ cp "$ROOT_DIR/Config/ExportOptions.plist" "$EXPORT_OPTIONS"
 /usr/libexec/PlistBuddy -c "Set :method $EXPORT_METHOD" "$EXPORT_OPTIONS"
 
 xcodebuild \
-  -project "$ROOT_DIR/XiaoWaiStudio.xcodeproj" \
-  -scheme XiaoWaiStudio \
+  -project "$ROOT_DIR/XWatermark.xcodeproj" \
+  -scheme XWatermark \
   -configuration Release \
   -destination "generic/platform=iOS" \
   -archivePath "$ARCHIVE_PATH" \

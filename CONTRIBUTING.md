@@ -2,7 +2,7 @@
 
 ## English
 
-Thanks for considering a contribution to XiaoWaiStudio.
+Thanks for considering a contribution to XWatermark.
 
 1. Search existing issues before opening a new one.
 2. For a substantial feature or behavioral change, open an issue first to align on scope.
@@ -12,8 +12,8 @@ Thanks for considering a contribution to XiaoWaiStudio.
 
    ```bash
    xcodebuild test \
-     -project XiaoWaiStudio.xcodeproj \
-     -scheme XiaoWaiStudio \
+     -project XWatermark.xcodeproj \
+     -scheme XWatermark \
      -destination 'platform=iOS Simulator,name=iPhone 16'
    ```
 
@@ -23,7 +23,7 @@ By contributing, you agree that your contribution is licensed under the project'
 
 ## 中文
 
-感谢你考虑为X工作台贡献代码。
+感谢你考虑为X水印贡献代码。
 
 1. 新建 Issue 前，请先搜索是否已有相同问题。
 2. 涉及较大功能或行为调整时，请先创建 Issue 对齐范围。
@@ -33,8 +33,8 @@ By contributing, you agree that your contribution is licensed under the project'
 
    ```bash
    xcodebuild test \
-     -project XiaoWaiStudio.xcodeproj \
-     -scheme XiaoWaiStudio \
+     -project XWatermark.xcodeproj \
+     -scheme XWatermark \
      -destination 'platform=iOS Simulator,name=iPhone 16'
    ```
 

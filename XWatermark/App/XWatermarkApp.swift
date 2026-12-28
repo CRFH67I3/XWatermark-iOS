@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct XiaoWaiStudioApp: App {
+struct XWatermarkApp: App {
     var body: some Scene {
         WindowGroup {
             AppRootView()

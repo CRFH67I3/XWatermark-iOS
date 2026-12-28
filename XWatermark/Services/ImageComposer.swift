@@ -1,6 +1,6 @@
 import UIKit
 
-enum WatermarkPosition: String, CaseIterable, Identifiable {
+enum WatermarkPosition: String, CaseIterable, Identifiable, Codable {
     case topLeft
     case topRight
     case center

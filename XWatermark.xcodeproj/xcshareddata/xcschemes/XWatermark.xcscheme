@@ -16,9 +16,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "E00100000000000000000001"
-               BuildableName = "XiaoWaiStudio.app"
-               BlueprintName = "XiaoWaiStudio"
-               ReferencedContainer = "container:XiaoWaiStudio.xcodeproj">
+               BuildableName = "XWatermark.app"
+               BlueprintName = "XWatermark"
+               ReferencedContainer = "container:XWatermark.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -36,9 +36,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "E00100000000000000000002"
-               BuildableName = "XiaoWaiStudioTests.xctest"
-               BlueprintName = "XiaoWaiStudioTests"
-               ReferencedContainer = "container:XiaoWaiStudio.xcodeproj">
+               BuildableName = "XWatermarkTests.xctest"
+               BlueprintName = "XWatermarkTests"
+               ReferencedContainer = "container:XWatermark.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -57,9 +57,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "E00100000000000000000001"
-            BuildableName = "XiaoWaiStudio.app"
-            BlueprintName = "XiaoWaiStudio"
-            ReferencedContainer = "container:XiaoWaiStudio.xcodeproj">
+            BuildableName = "XWatermark.app"
+            BlueprintName = "XWatermark"
+            ReferencedContainer = "container:XWatermark.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -73,9 +73,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "E00100000000000000000001"
-            BuildableName = "XiaoWaiStudio.app"
-            BlueprintName = "XiaoWaiStudio"
-            ReferencedContainer = "container:XiaoWaiStudio.xcodeproj">
+            BuildableName = "XWatermark.app"
+            BlueprintName = "XWatermark"
+            ReferencedContainer = "container:XWatermark.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

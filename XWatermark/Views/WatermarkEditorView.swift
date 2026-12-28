@@ -1,3 +1,5 @@
+import Combine
+import Foundation
 import PhotosUI
 import SwiftUI
 import UIKit
@@ -6,7 +8,7 @@ struct WatermarkEditorView: View {
     @State private var selectedPhoto: PhotosPickerItem?
     @State private var sourceImage: UIImage?
     @State private var outputImage: UIImage?
-    @State private var watermarkText = "X工作台"
+    @State private var watermarkText = "X水印"
     @State private var position: WatermarkPosition = .bottomRight
     @State private var opacity = 0.86
     @State private var fontSize = 28.0
@@ -122,6 +124,10 @@ struct WatermarkEditorView: View {
         .background(Color(uiColor: .systemGroupedBackground))
         .navigationTitle("图片水印")
         .navigationBarTitleDisplayMode(.inline)
+        .onAppear { restoreSession() }
+        .onReceive(NotificationCenter.default.publisher(for: .watermarkCacheCleared)) { _ in
+            resetSession()
+        }
         .onChange(of: selectedPhoto) { item in
             loadPhoto(item)
         }
@@ -158,18 +164,8 @@ struct WatermarkEditorView: View {
                 }
                 await MainActor.run {
                     sourceImage = image
-                    outputImage = ImageComposer.watermark(
-                        image: image,
-                        text: watermarkText,
-                        position: position,
-                        opacity: CGFloat(opacity),
-                        displayFontSize: CGFloat(fontSize),
-                        textColor: UIColor(textColor),
-                        rotationDegrees: rotation,
-                        characterSpacing: characterSpacing,
-                        blockSpacing: blockSpacing,
-                        lineSpacing: lineSpacing
-                    )
+                    WatermarkSessionStore.saveSourceImage(image)
+                    renderWatermark()
                 }
             } catch {
                 await MainActor.run {
@@ -193,6 +189,87 @@ struct WatermarkEditorView: View {
             blockSpacing: blockSpacing,
             lineSpacing: lineSpacing
         )
+        persistSession()
+    }
+
+    private func currentSettings() -> WatermarkSettings {
+        var red: CGFloat = 1
+        var green: CGFloat = 1
+        var blue: CGFloat = 1
+        var alpha: CGFloat = 1
+        UIColor(textColor).getRed(&red, green: &green, blue: &blue, alpha: &alpha)
+
+        return WatermarkSettings(
+            text: watermarkText,
+            position: position,
+            opacity: opacity,
+            fontSize: fontSize,
+            rotation: rotation,
+            characterSpacing: characterSpacing,
+            blockSpacing: blockSpacing,
+            lineSpacing: lineSpacing,
+            colorRed: Double(red),
+            colorGreen: Double(green),
+            colorBlue: Double(blue)
+        )
+    }
+
+    private func persistSession() {
+        guard let sourceImage else { return }
+        WatermarkSessionStore.save(settings: currentSettings(), outputImage: outputImage)
+    }
+
+    private func restoreSession() {
+        guard sourceImage == nil,
+              let settings = WatermarkSessionStore.loadSettings(),
+              let image = WatermarkSessionStore.loadSourceImage()
+        else { return }
+
+        sourceImage = image
+        watermarkText = settings.text
+        position = settings.position
+        opacity = settings.opacity
+        fontSize = settings.fontSize
+        rotation = settings.rotation
+        characterSpacing = settings.characterSpacing
+        blockSpacing = settings.blockSpacing
+        lineSpacing = settings.lineSpacing
+
+        let restoredColor = UIColor(
+            red: CGFloat(settings.colorRed),
+            green: CGFloat(settings.colorGreen),
+            blue: CGFloat(settings.colorBlue),
+            alpha: 1
+        )
+        textColor = Color(uiColor: restoredColor)
+        outputImage = WatermarkSessionStore.loadOutputImage() ?? ImageComposer.watermark(
+            image: image,
+            text: settings.text,
+            position: settings.position,
+            opacity: CGFloat(settings.opacity),
+            displayFontSize: CGFloat(settings.fontSize),
+            textColor: restoredColor,
+            rotationDegrees: settings.rotation,
+            characterSpacing: settings.characterSpacing,
+            blockSpacing: settings.blockSpacing,
+            lineSpacing: settings.lineSpacing
+        )
+    }
+
+    private func resetSession() {
+        sourceImage = nil
+        outputImage = nil
+        selectedPhoto = nil
+        watermarkText = "X水印"
+        position = .bottomRight
+        opacity = 0.86
+        fontSize = 28
+        textColor = .white
+        rotation = 0
+        characterSpacing = 0
+        blockSpacing = 40
+        lineSpacing = 20
+        errorMessage = nil
     }
 }
 

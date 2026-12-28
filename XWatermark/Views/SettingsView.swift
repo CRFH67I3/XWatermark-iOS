@@ -4,7 +4,7 @@ import SwiftUI
 struct SettingsView: View {
     @State private var alertMessage: String?
 
-    private let openSourceURL = URL(string: "https://github.com/CRFH67I3/XiaoWaiStudio-iOS")!
+    private let openSourceURL = URL(string: "https://github.com/CRFH67I3/XWatermark-iOS")!
 
     var body: some View {
         Form {
@@ -22,7 +22,7 @@ struct SettingsView: View {
 
             Section("关于") {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("X工作台")
+                    Text("X水印")
                         .font(.headline)
                     Text("本地运行的图片水印工具。")
                         .font(.subheadline)
@@ -61,6 +61,8 @@ struct SettingsView: View {
 
     private func clearLocalCache() {
         LocalCacheCleaner.clear()
+        WatermarkSessionStore.clear()
+        NotificationCenter.default.post(name: .watermarkCacheCleared, object: nil)
         alertMessage = "已清理本地缓存。"
     }
 }

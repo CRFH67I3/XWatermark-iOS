@@ -1,8 +1,8 @@
 import UIKit
 import XCTest
-@testable import XiaoWaiStudio
+@testable import XWatermark
 
-final class XiaoWaiStudioTests: XCTestCase {
+final class XWatermarkTests: XCTestCase {
     func testWatermarkPreservesCanvasSize() {
         let source = solidImage(size: CGSize(width: 640, height: 480))
         let output = ImageComposer.watermark(

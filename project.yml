@@ -1,4 +1,4 @@
-name: XiaoWaiStudio
+name: XWatermark
 options:
   bundleIdPrefix: com.local
   deploymentTarget:
@@ -9,18 +9,18 @@ settings:
     SWIFT_VERSION: "5.0"
     DEVELOPMENT_TEAM: ""
 targets:
-  XiaoWaiStudio:
+  XWatermark:
     type: application
     platform: iOS
     sources:
-      - path: XiaoWaiStudio
+      - path: XWatermark
         excludes:
           - Supporting/Info.plist
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.local.XiaoWaiStudio
+        PRODUCT_BUNDLE_IDENTIFIER: com.local.XWatermark
         PRODUCT_NAME: "$(TARGET_NAME)"
-        INFOPLIST_FILE: XiaoWaiStudio/Supporting/Info.plist
+        INFOPLIST_FILE: XWatermark/Supporting/Info.plist
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         CODE_SIGN_STYLE: Automatic
@@ -28,24 +28,24 @@ targets:
         MARKETING_VERSION: 0.1.1
         TARGETED_DEVICE_FAMILY: "1,2"
         SUPPORTS_MACCATALYST: false
-  XiaoWaiStudioTests:
+  XWatermarkTests:
     type: bundle.unit-test
     platform: iOS
     sources:
-      - path: XiaoWaiStudioTests
+      - path: XWatermarkTests
     dependencies:
-      - target: XiaoWaiStudio
+      - target: XWatermark
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.local.XiaoWaiStudioTests
+        PRODUCT_BUNDLE_IDENTIFIER: com.local.XWatermarkTests
         GENERATE_INFOPLIST_FILE: true
         CODE_SIGN_STYLE: Automatic
 schemes:
-  XiaoWaiStudio:
+  XWatermark:
     build:
       targets:
-        XiaoWaiStudio: all
-        XiaoWaiStudioTests: [test]
+        XWatermark: all
+        XWatermarkTests: [test]
     test:
       targets:
-        - XiaoWaiStudioTests
+        - XWatermarkTests

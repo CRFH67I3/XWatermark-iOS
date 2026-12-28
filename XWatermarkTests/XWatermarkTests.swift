@@ -46,10 +46,16 @@ final class XWatermarkTests: XCTestCase {
         let source = twoToneImage()
         let rotated = ImageComposer.rotatedClockwise(source)
 
+        let left = try XCTUnwrap(rgba(source, x: 1, y: 1))
+        let right = try XCTUnwrap(rgba(source, x: 9, y: 1))
         let top = try XCTUnwrap(rgba(rotated, x: 1, y: 1))
         let bottom = try XCTUnwrap(rgba(rotated, x: 1, y: 7))
-        XCTAssertGreaterThan(top.red, top.blue)
-        XCTAssertGreaterThan(bottom.blue, bottom.red)
+        XCTAssertEqual(top.red, left.red)
+        XCTAssertEqual(top.green, left.green)
+        XCTAssertEqual(top.blue, left.blue)
+        XCTAssertEqual(bottom.red, right.red)
+        XCTAssertEqual(bottom.green, right.green)
+        XCTAssertEqual(bottom.blue, right.blue)
     }
 
     func testWatermarkSettingsCodableRoundTrip() throws {

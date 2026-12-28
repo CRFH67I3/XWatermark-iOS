@@ -8,26 +8,26 @@ struct SettingsView: View {
 
     var body: some View {
         Form {
-            Section("Storage") {
+            Section(NSLocalizedString("Storage", comment: "")) {
                 Button {
                     clearLocalCache()
                 } label: {
-                    Label("Clear Local Cache", systemImage: "trash")
+                    Label(NSLocalizedString("Clear Local Cache", comment: ""), systemImage: "trash")
                 }
             }
 
-            Section("Application") {
-                LabeledContent("App Version", value: appVersion)
+            Section(NSLocalizedString("Application", comment: "")) {
+                LabeledContent(NSLocalizedString("App Version", comment: ""), value: appVersion)
             }
 
-            Section("About") {
+            Section(NSLocalizedString("About", comment: "")) {
                 VStack(alignment: .leading, spacing: 8) {
                     Text(AppInfo.displayName)
                         .font(.headline)
-                    Text("A local photo watermark tool.")
+                    Text(NSLocalizedString("A local photo watermark tool.", comment: ""))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
-                    Text("Open-source address")
+                    Text(NSLocalizedString("Open-source address", comment: ""))
                         .font(.subheadline.weight(.semibold))
                     Link(destination: openSourceURL) {
                         Text(openSourceURL.absoluteString)
@@ -37,11 +37,11 @@ struct SettingsView: View {
                 .padding(.vertical, 4)
             }
         }
-        .navigationTitle("Settings")
+        .navigationTitle(NSLocalizedString("Settings", comment: ""))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.visible, for: .navigationBar)
-        .alert("Notice", isPresented: alertBinding) {
-            Button("OK", role: .cancel) {}
+        .alert(NSLocalizedString("Notice", comment: ""), isPresented: alertBinding) {
+            Button(NSLocalizedString("OK", comment: ""), role: .cancel) {}
         } message: {
             Text(alertMessage ?? "")
         }
@@ -64,7 +64,7 @@ struct SettingsView: View {
         LocalCacheCleaner.clear()
         WatermarkSessionStore.clear()
         NotificationCenter.default.post(name: .watermarkCacheCleared, object: nil)
-        alertMessage = "Local cache cleared."
+        alertMessage = NSLocalizedString("Local cache cleared.", comment: "")
     }
 }
 

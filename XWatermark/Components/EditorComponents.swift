@@ -61,7 +61,7 @@ struct ImagePreview: View {
                 .disabled(image == nil)
                 .opacity(image == nil ? 0.45 : 1)
                 .padding(12)
-                .accessibilityLabel("Rotate photo clockwise")
+                .accessibilityLabel(NSLocalizedString("Rotate photo clockwise", comment: ""))
             }
         }
     }

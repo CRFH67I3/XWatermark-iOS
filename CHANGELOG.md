@@ -10,6 +10,7 @@ All notable changes to XWatermark are documented here.
 - Photo rotation: a rotate button at the bottom-right corner of the preview turns the photo 90 degrees clockwise on every tap.
 - Named watermark presets: save the current watermark settings as a preset and apply a saved preset to another photo. Presets are persisted locally in Application Support.
 - Save Preset and Apply Preset buttons below the Save to Photos button.
+- Localized interface in Simplified Chinese and English; the app follows the system language. The app display name and photo-library usage descriptions are localized too.
 
 ### Changed
 
@@ -17,7 +18,7 @@ All notable changes to XWatermark are documented here.
 - Watermark direction slider is now limited to 0-180 degrees.
 - Full-screen watermark rows now alternate direction (180 degrees) and are staggered by half a tile.
 - Removed the Share button.
-- All app text and source identifiers are English; the visible app name is set from CFBundleDisplayName.
+- Source identifiers and file names remain English.
 - Continued: the last watermarked photo and all watermark settings are restored from a local cache on launch.
 
 ## [0.1.1] - 2026-07-24

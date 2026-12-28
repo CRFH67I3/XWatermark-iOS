@@ -12,12 +12,12 @@ enum WatermarkPosition: String, CaseIterable, Identifiable, Codable {
 
     var title: String {
         switch self {
-        case .topLeft: return "Top Left"
-        case .topRight: return "Top Right"
-        case .center: return "Center"
-        case .bottomLeft: return "Bottom Left"
-        case .bottomRight: return "Bottom Right"
-        case .fullScreen: return "Full Screen"
+        case .topLeft: return NSLocalizedString("Top Left", comment: "")
+        case .topRight: return NSLocalizedString("Top Right", comment: "")
+        case .center: return NSLocalizedString("Center", comment: "")
+        case .bottomLeft: return NSLocalizedString("Bottom Left", comment: "")
+        case .bottomRight: return NSLocalizedString("Bottom Right", comment: "")
+        case .fullScreen: return NSLocalizedString("Full Screen", comment: "")
         }
     }
 

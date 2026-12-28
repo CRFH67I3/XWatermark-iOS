@@ -11,22 +11,22 @@ struct ExportActionBar: View {
 
     var body: some View {
         VStack(spacing: 8) {
-            actionButton(title: "Save to Photos", systemImage: "square.and.arrow.down", prominent: true) {
+            actionButton(title: NSLocalizedString("Save to Photos", comment: ""), systemImage: "square.and.arrow.down", prominent: true) {
                 saveToPhotos()
             }
             .disabled(image == nil)
 
             HStack(spacing: 8) {
-                actionButton(title: "Save Preset", systemImage: "bookmark") {
+                actionButton(title: NSLocalizedString("Save Preset", comment: ""), systemImage: "bookmark") {
                     onSavePreset()
                 }
-                actionButton(title: "Apply Preset", systemImage: "bookmark.fill") {
+                actionButton(title: NSLocalizedString("Apply Preset", comment: ""), systemImage: "bookmark.fill") {
                     onApplyPreset()
                 }
             }
         }
-        .alert("Notice", isPresented: statusBinding) {
-            Button("OK", role: .cancel) {}
+        .alert(NSLocalizedString("Notice", comment: ""), isPresented: statusBinding) {
+            Button(NSLocalizedString("OK", comment: ""), role: .cancel) {}
         } message: {
             Text(statusMessage ?? "")
         }
@@ -60,7 +60,7 @@ struct ExportActionBar: View {
         PhotoLibrarySaver.save(image) { result in
             switch result {
             case .success:
-                statusMessage = "Saved to Photos."
+                statusMessage = NSLocalizedString("Saved to Photos.", comment: "")
             case .failure(let error):
                 statusMessage = error.localizedDescription
             }
@@ -121,8 +121,8 @@ enum PhotoLibraryError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .permissionDenied: return "Photo library write permission is missing."
-        case .saveFailed: return "Failed to save the photo."
+        case .permissionDenied: return NSLocalizedString("Photo library write permission is missing.", comment: "")
+        case .saveFailed: return NSLocalizedString("Failed to save the photo.", comment: "")
         }
     }
 }

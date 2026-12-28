@@ -19,6 +19,8 @@
 		A00100000000000000000011 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000011 /* Assets.xcassets */; };
 		A00100000000000000000012 /* XWatermarkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000013 /* XWatermarkTests.swift */; };
 		A00100000000000000000013 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000016 /* PrivacyInfo.xcprivacy */; };
+		A00100000000000000000014 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000017 /* Localizable.xcstrings */; };
+		A00100000000000000000015 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000018 /* InfoPlist.xcstrings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -47,6 +49,8 @@
 		B00100000000000000000014 /* XWatermark.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = XWatermark.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B00100000000000000000015 /* XWatermarkTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = XWatermarkTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B00100000000000000000016 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = Resources/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		B00100000000000000000017 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Resources/Localizable.xcstrings; sourceTree = "<group>"; };
+		B00100000000000000000018 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Resources/InfoPlist.xcstrings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -82,6 +86,8 @@
 				B00100000000000000000011 /* Assets.xcassets */,
 				B00100000000000000000012 /* Info.plist */,
 				B00100000000000000000016 /* PrivacyInfo.xcprivacy */,
+				B00100000000000000000017 /* Localizable.xcstrings */,
+				B00100000000000000000018 /* InfoPlist.xcstrings */,
 			);
 			path = XWatermark;
 			sourceTree = "<group>";
@@ -196,6 +202,8 @@
 			files = (
 				A00100000000000000000011 /* Assets.xcassets in Resources */,
 				A00100000000000000000013 /* PrivacyInfo.xcprivacy in Resources */,
+				A00100000000000000000014 /* Localizable.xcstrings in Resources */,
+				A00100000000000000000015 /* InfoPlist.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -30,23 +30,23 @@ struct WatermarkEditorView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
                     PhotosPicker(selection: $selectedPhoto, matching: .images) {
-                        Label("Select Photo", systemImage: "photo.on.rectangle")
+                        Label(NSLocalizedString("Select Photo", comment: ""), systemImage: "photo.on.rectangle")
                             .font(.body.weight(.semibold))
                             .frame(maxWidth: .infinity, minHeight: 44)
                     }
                     .buttonStyle(.borderedProminent)
 
-                    EditorSection(title: "Watermark") {
-                        TextField("Watermark Text", text: $watermarkText, axis: .vertical)
+                    EditorSection(title: NSLocalizedString("Watermark", comment: "")) {
+                        TextField(NSLocalizedString("Watermark Text", comment: ""), text: $watermarkText, axis: .vertical)
                             .textFieldStyle(.roundedBorder)
                             .lineLimit(1...3)
 
-                        ColorPicker("Font Color", selection: $textColor, supportsOpacity: false)
+                        ColorPicker(NSLocalizedString("Font Color", comment: ""), selection: $textColor, supportsOpacity: false)
 
                         HStack {
-                            Text("Position")
+                            Text(NSLocalizedString("Position", comment: ""))
                             Spacer()
-                            Picker("Position", selection: $position) {
+                            Picker(NSLocalizedString("Position", comment: ""), selection: $position) {
                                 ForEach(WatermarkPosition.allCases) { position in
                                     Text(position.title).tag(position)
                                 }
@@ -56,7 +56,7 @@ struct WatermarkEditorView: View {
 
                         VStack(alignment: .leading, spacing: 6) {
                             HStack {
-                                Text("Direction")
+                                Text(NSLocalizedString("Direction", comment: ""))
                                 Spacer()
                                 Text("\(Int(rotation))°")
                                     .foregroundStyle(.secondary)
@@ -66,12 +66,12 @@ struct WatermarkEditorView: View {
 
                         if position == .fullScreen {
                             VStack(alignment: .leading, spacing: 12) {
-                                Text("Density")
+                                Text(NSLocalizedString("Density", comment: ""))
                                     .font(.subheadline.weight(.semibold))
 
                                 VStack(alignment: .leading, spacing: 6) {
                                     HStack {
-                                        Text("Character Spacing")
+                                        Text(NSLocalizedString("Character Spacing", comment: ""))
                                         Spacer()
                                         Text("\(Int(characterSpacing))")
                                             .foregroundStyle(.secondary)
@@ -81,7 +81,7 @@ struct WatermarkEditorView: View {
 
                                 VStack(alignment: .leading, spacing: 6) {
                                     HStack {
-                                        Text("Block Spacing")
+                                        Text(NSLocalizedString("Block Spacing", comment: ""))
                                         Spacer()
                                         Text("\(Int(blockSpacing))")
                                             .foregroundStyle(.secondary)
@@ -91,7 +91,7 @@ struct WatermarkEditorView: View {
 
                                 VStack(alignment: .leading, spacing: 6) {
                                     HStack {
-                                        Text("Line Spacing")
+                                        Text(NSLocalizedString("Line Spacing", comment: ""))
                                         Spacer()
                                         Text("\(Int(lineSpacing))")
                                             .foregroundStyle(.secondary)
@@ -103,7 +103,7 @@ struct WatermarkEditorView: View {
 
                         VStack(alignment: .leading, spacing: 6) {
                             HStack {
-                                Text("Font Size")
+                                Text(NSLocalizedString("Font Size", comment: ""))
                                 Spacer()
                                 Text("\(Int(fontSize))")
                                     .foregroundStyle(.secondary)
@@ -113,7 +113,7 @@ struct WatermarkEditorView: View {
 
                         VStack(alignment: .leading, spacing: 6) {
                             HStack {
-                                Text("Opacity")
+                                Text(NSLocalizedString("Opacity", comment: ""))
                                 Spacer()
                                 Text("\(Int(opacity * 100))%")
                                     .foregroundStyle(.secondary)
@@ -158,21 +158,21 @@ struct WatermarkEditorView: View {
         .onChange(of: characterSpacing) { _ in renderWatermark() }
         .onChange(of: blockSpacing) { _ in renderWatermark() }
         .onChange(of: lineSpacing) { _ in renderWatermark() }
-        .alert("Unable to Load Photo", isPresented: errorBinding) {
-            Button("OK", role: .cancel) {}
+        .alert(NSLocalizedString("Unable to Load Photo", comment: ""), isPresented: errorBinding) {
+            Button(NSLocalizedString("OK", comment: ""), role: .cancel) {}
         } message: {
             Text(errorMessage ?? "")
         }
-        .alert("Save Preset", isPresented: $isSavingPreset) {
-            TextField("Preset Name", text: $presetName)
-            Button("Save") {
+        .alert(NSLocalizedString("Save Preset", comment: ""), isPresented: $isSavingPreset) {
+            TextField(NSLocalizedString("Preset Name", comment: ""), text: $presetName)
+            Button(NSLocalizedString("Save", comment: "")) {
                 savePreset()
             }
-            Button("Cancel", role: .cancel) {
+            Button(NSLocalizedString("Cancel", comment: ""), role: .cancel) {
                 presetName = ""
             }
         } message: {
-            Text("Enter a name for this watermark preset.")
+            Text(NSLocalizedString("Enter a name for this watermark preset.", comment: ""))
         }
         .sheet(isPresented: $isShowingPresetList) {
             WatermarkPresetListView(
@@ -202,7 +202,7 @@ struct WatermarkEditorView: View {
             }
             .buttonStyle(.plain)
             .padding(12)
-            .accessibilityLabel("Settings")
+            .accessibilityLabel(NSLocalizedString("Settings", comment: ""))
         }
         .padding(.horizontal, 16)
         .padding(.top, 8)
@@ -336,10 +336,10 @@ struct WatermarkEditorView: View {
 
     private func suggestedPresetName() -> String {
         var index = presets.count + 1
-        while presets.contains(where: { $0.name == "Preset \(index)" }) {
+        while presets.contains(where: { $0.name == "\(NSLocalizedString("Preset", comment: "")) \(index)" }) {
             index += 1
         }
-        return "Preset \(index)"
+        return "\(NSLocalizedString("Preset", comment: "")) \(index)"
     }
 
     private func savePreset() {
@@ -391,9 +391,9 @@ struct WatermarkPresetListView: View {
                     VStack(spacing: 10) {
                         Image(systemName: "bookmark.slash")
                             .font(.system(size: 34))
-                        Text("No presets yet")
+                        Text(NSLocalizedString("No presets yet", comment: ""))
                             .font(.headline)
-                        Text("Save a preset from the editor to reuse it on another photo.")
+                        Text(NSLocalizedString("Save a preset from the editor to reuse it on another photo.", comment: ""))
                             .font(.subheadline)
                             .multilineTextAlignment(.center)
                     }
@@ -409,7 +409,7 @@ struct WatermarkPresetListView: View {
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(preset.name)
                                         .font(.body.weight(.semibold))
-                                    Text("\(preset.settings.position.title) | \(Int(preset.settings.fontSize)) pt | \(Int(preset.settings.opacity * 100))%")
+                                    Text("\(preset.settings.position.title) | \(NSLocalizedString("Font Size", comment: "")) \(Int(preset.settings.fontSize)) | \(Int(preset.settings.opacity * 100))%")
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
                                 }
@@ -419,18 +419,18 @@ struct WatermarkPresetListView: View {
                                 Button(role: .destructive) {
                                     onDelete(preset)
                                 } label: {
-                                    Label("Delete", systemImage: "trash")
+                                    Label(NSLocalizedString("Delete", comment: ""), systemImage: "trash")
                                 }
                             }
                         }
                     }
                 }
             }
-            .navigationTitle("Presets")
+            .navigationTitle(NSLocalizedString("Presets", comment: ""))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Close") {
+                    Button(NSLocalizedString("Close", comment: "")) {
                         dismiss()
                     }
                 }
@@ -442,5 +442,5 @@ struct WatermarkPresetListView: View {
 private enum PhotoLoadError: LocalizedError {
     case invalidImage
 
-    var errorDescription: String? { "The selected file is not a valid image." }
+    var errorDescription: String? { NSLocalizedString("The selected file is not a valid image.", comment: "") }
 }

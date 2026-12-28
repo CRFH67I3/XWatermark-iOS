@@ -12,4 +12,5 @@ A native SwiftUI photo watermark app for iPhone and iPad.
 - Full-screen watermark rows alternate direction and are offset by half a tile; character, block, and line spacing are adjustable.
 - Save the current watermark settings as a named preset and apply any saved preset to another photo. Presets persist locally on the device.
 - Save the watermarked photo to Photos.
+- Interface language follows the system and supports Simplified Chinese and English.
 - The last watermarked photo and all watermark settings are cached locally and restored on the next launch so editing can continue.

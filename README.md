@@ -31,7 +31,7 @@ Open-source address: https://github.com/CRFH67I3/XWatermark-iOS
 
 1. Open `XWatermark.xcodeproj` in Xcode.
 2. Select your Apple Developer Team under **Signing & Capabilities**.
-3. Replace `com.local.XWatermark` with a unique bundle identifier owned by your team.
+3. Replace `com.local.XShuiYin` with a unique bundle identifier owned by your team.
 4. Select a simulator or registered device and run the `XWatermark` scheme.
 
 The repository also includes `project.yml`. After installing XcodeGen, run `xcodegen generate` to regenerate the Xcode project.
@@ -100,7 +100,7 @@ Distributed under the [MIT License](LICENSE).
 
 1. 使用 Xcode 打开 `XWatermark.xcodeproj`。
 2. 在 **Signing & Capabilities** 中选择自己的 Apple Developer Team。
-3. 将 `com.local.XWatermark` 修改为该团队拥有的唯一 Bundle Identifier。
+3. 将 `com.local.XShuiYin` 修改为该团队拥有的唯一 Bundle Identifier。
 4. 选择模拟器或已登记设备，运行 `XWatermark` scheme。
 
 仓库同时提供 `project.yml`。安装 XcodeGen 后，可执行 `xcodegen generate` 重新生成 Xcode 工程。

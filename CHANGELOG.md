@@ -20,7 +20,7 @@ X水印的重要变更都会记录在本文件中。
 - 设置页重做：清理本地缓存、应用版本、关于（含本开源地址）。
 - 移除二维码、电子名片、本地素材库及相关页面代码。
 - 不透明度滑块最低可到 0%。
-- 项目名改为 XWatermark；App 显示名/品牌改为 X水印；Bundle Identifier 改为 com.local.XWatermark。
+- 项目名改为 XWatermark；App 显示名/品牌改为 X水印；Bundle Identifier 改为 com.local.XShuiYin。
 
 ## [0.1.1] - 2026-07-24
 

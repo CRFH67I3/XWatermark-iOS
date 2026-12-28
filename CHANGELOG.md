@@ -11,10 +11,12 @@ All notable changes to XWatermark are documented here.
 - Preset save and delete failures are reported to the user with localized notices.
 - Unit tests run on the macOS 26 Intel runner before the unsigned IPA build.
 - README now documents requirements, Xcode setup, IPA build and signing, tests, and local data handling.
+- Bundle identifiers are `com.local.XWatermark` for the app and `com.local.XWatermarkTests` for tests.
 
 ### Changed
 
 - Marketing version is `0.3.0` and build number is `4`.
+- CI runs unit tests without parallel simulator clones to keep simulator startup deterministic.
 
 ## [0.2.0] - 2026-12-28
 

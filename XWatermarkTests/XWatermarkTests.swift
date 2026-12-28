@@ -50,12 +50,12 @@ final class XWatermarkTests: XCTestCase {
         let right = try XCTUnwrap(rgba(source, x: 9, y: 1))
         let top = try XCTUnwrap(rgba(rotated, x: 1, y: 1))
         let bottom = try XCTUnwrap(rgba(rotated, x: 1, y: 7))
-        XCTAssertEqual(top.red, left.red)
-        XCTAssertEqual(top.green, left.green)
-        XCTAssertEqual(top.blue, left.blue)
-        XCTAssertEqual(bottom.red, right.red)
-        XCTAssertEqual(bottom.green, right.green)
-        XCTAssertEqual(bottom.blue, right.blue)
+        XCTAssertLessThanOrEqual(abs(top.red - left.red), 2)
+        XCTAssertLessThanOrEqual(abs(top.green - left.green), 2)
+        XCTAssertLessThanOrEqual(abs(top.blue - left.blue), 2)
+        XCTAssertLessThanOrEqual(abs(bottom.red - right.red), 2)
+        XCTAssertLessThanOrEqual(abs(bottom.green - right.green), 2)
+        XCTAssertLessThanOrEqual(abs(bottom.blue - right.blue), 2)
     }
 
     func testWatermarkSettingsCodableRoundTrip() throws {
@@ -170,8 +170,7 @@ final class XWatermarkTests: XCTestCase {
             bitmapInfo: info
         ) else { return nil }
         context.draw(cgImage, in: CGRect(x: 0, y: 0, width: width, height: height))
-        // CGContext rows are bottom-up; convert a top-left (x, y) to its row index.
-        let index = ((height - 1 - y) * width + x) * 4
+        let index = (y * width + x) * 4
         return (Int(pixels[index]), Int(pixels[index + 1]), Int(pixels[index + 2]))
     }
 

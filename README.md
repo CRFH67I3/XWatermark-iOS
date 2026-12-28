@@ -25,7 +25,7 @@ A native SwiftUI photo watermark app for iPhone and iPad. It runs entirely on-de
 
 1. Open `XWatermark.xcodeproj` in Xcode.
 2. Select your Apple Developer Team under **Signing & Capabilities**.
-3. Replace `com.local.XShuiYin` with a unique bundle identifier owned by your team for distribution.
+3. Replace `com.local.XWatermark` with a unique bundle identifier owned by your team for distribution.
 4. Select a simulator or registered device and run the `XWatermark` scheme.
 
 The repository also includes `project.yml`. After installing XcodeGen, run `xcodegen generate` to regenerate the Xcode project.

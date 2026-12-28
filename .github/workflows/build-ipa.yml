@@ -38,6 +38,7 @@ jobs:
             -project XWatermark.xcodeproj \
             -scheme XWatermark \
             -destination "platform=iOS Simulator,id=$SIMULATOR_ID" \
+            -parallel-testing-enabled NO \
             -derivedDataPath "$RUNNER_TEMP/XWatermarkTestDerivedData"
 
       - name: Build device app
